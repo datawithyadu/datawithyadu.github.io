@@ -363,6 +363,18 @@
     height: 1px;
     background: var(--accent-dim);
   }
+  .project-link {
+    display: inline-block;
+    margin-top: 1.1rem;
+    font-family: var(--f-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-dim);
+    padding-bottom: 0.1rem;
+  }
+  .project-link:hover { border-bottom-color: var(--accent); }
   .stack {
     display: flex;
     flex-wrap: wrap;
@@ -633,12 +645,37 @@
       <div class="sec-head reveal">
         <div>
           <p class="eyebrow">Selected work</p>
-          <h2>Four projects, four different problems</h2>
+          <h2>Five projects, five different problems</h2>
         </div>
         <p class="sec-note">2024 &ndash; 2026</p>
       </div>
 
       <div class="projects">
+
+        <article class="project reveal">
+          <div>
+            <p class="project-label">Retrieval-augmented generation</p>
+            <h3>RAG Knowledge System</h3>
+            <p class="project-meta">Question answering over PDFs &middot; Parent&ndash;child retrieval</p>
+          </div>
+          <div>
+            <p class="project-body">
+              Ask questions against a library of PDFs and get answers grounded in the source text,
+              with the passages they came from. Built to test one question properly: does chunking
+              strategy actually matter, and by how much? Small child chunks are embedded and searched;
+              the larger parent passages they belong to are what the model answers from.
+            </p>
+            <ul class="project-notes">
+              <li>Benchmarked seven chunking strategies on a real corpus. Parent&ndash;child kept 15 of 15 test facts intact in 83 chunks; sliding window matched that retention but needed 802 &mdash; roughly ten times the embedding cost.</li>
+              <li>Multi-part questions are split into sub-questions and retrieved separately, so a combined query doesn't land between two topics and match neither. Every failure path falls back to a single query.</li>
+              <li>Caveats reported with the results rather than buried: structure-aware chunking is unusable on extracted PDF text, and differences at n=15 are flagged as noise.</li>
+            </ul>
+            <div class="stack">
+              <span>Python</span><span>FastAPI</span><span>LangChain</span><span>Chroma</span><span>OpenAI</span><span>AWS S3</span><span>uv</span>
+            </div>
+            <a class="project-link" href="https://github.com/datawithyadu/RAG-Based-Intelligent-Knowledge-system" target="_blank" rel="noopener">Code on GitHub</a>
+          </div>
+        </article>
 
         <article class="project reveal">
           <div>
@@ -659,6 +696,7 @@
             <div class="stack">
               <span>Python</span><span>LangGraph</span><span>LangChain</span><span>Groq</span><span>Notion API</span><span>uv</span>
             </div>
+            <a class="project-link" href="https://github.com/datawithyadu/Notion_planner-ReAct_Agent" target="_blank" rel="noopener">Code on GitHub</a>
           </div>
         </article>
 
@@ -683,6 +721,7 @@
             <div class="stack">
               <span>PyTorch</span><span>Transformers</span><span>Multimodal fusion</span><span>Python</span><span>LaTeX</span>
             </div>
+            <a class="project-link" href="https://github.com/datawithyadu/Multimodal-Automotive-Defect-Analysis" target="_blank" rel="noopener">Code on GitHub</a>
           </div>
         </article>
 
@@ -728,6 +767,7 @@
             <div class="stack">
               <span>PyTorch</span><span>BiLSTM</span><span>Attention</span><span>Audio-visual</span>
             </div>
+            <a class="project-link" href="https://github.com/datawithyadu/Audio_Visual_Event_Localization" target="_blank" rel="noopener">Code on GitHub</a>
           </div>
         </article>
 
