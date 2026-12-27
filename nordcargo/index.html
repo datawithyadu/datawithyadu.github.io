@@ -116,7 +116,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;m
 <div class="col">
 <h1>Where AI can speed up breakbulk quotations: an AI adoption case study</h1>
 <div class="sub">Nord Cargo, a fictional breakbulk chartering operator · Working paper</div>
-<div class="byline"><span>Yadukrishnan M, Business Analyst</span><span>Version 4.4 · 27 December 2026</span><span>Status: in progress (data readiness)</span></div>
+<div class="byline"><span>Yadukrishnan M, Business Analyst</span><span>Version 4.5 · 27 December 2026</span><span>Status: in progress (prototype next)</span></div>
 
 <figure style="margin:22px 0 0"><video autoplay muted loop playsinline preload="metadata" aria-label="25-second teaser of the case study's main finding" style="width:100%;height:auto;display:block;border:1px solid var(--line)"><source src="teaser.mp4" type="video/mp4"><source src="https://gcdn.picsart.com/media-engine/3cf57625-c24b-423d-a1e7-10213a214eea.mp4" type="video/mp4" onerror="this.closest('figure').style.display='none'"></video><figcaption>A 25-second summary of the main finding. The full analysis follows.</figcaption></figure>
 <div class="abs">
@@ -152,7 +152,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;m
 <tr><td data-l="Strand">Business case</td><td data-l="Question">Is the pilot worth its cost, and in which cases?</td><td data-l="Status" class="c good">Complete</td></tr>
 <tr><td data-l="Strand">Prototype (proof of concept)</td><td data-l="Question">Can AI reliably handle real-world enquiry intake?</td><td data-l="Status" class="c">Designed</td></tr>
 <tr><td data-l="Strand">Adoption, risk and EU AI Act</td><td data-l="Question">How is it introduced safely and lawfully, and how are people brought along?</td><td data-l="Status" class="c good">Complete</td></tr>
-<tr><td data-l="Strand">Data readiness</td><td data-l="Question">Does the data the pilot needs exist, and is it good enough?</td><td data-l="Status" class="c">In progress</td></tr>
+<tr><td data-l="Strand">Data readiness</td><td data-l="Question">Does the data the pilot needs exist, and is it good enough?</td><td data-l="Status" class="c good">Complete</td></tr>
 </tbody></table></div>
 <div class="col">
 <p>The adoption strand includes classification under the EU Artificial Intelligence Act, Regulation (EU) 2024/1689, as amended by Regulation (EU) 2026/1744 [8].</p>
@@ -517,6 +517,22 @@ T_{\text{payback}} = \frac{C_{\text{once}}}{NB}\ \text{years} \;=\; \frac{C_{\te
 </ul>
 <h3>9.2 Personal data</h3>
 <p>Enquiry emails contain names, email addresses and phone numbers, so the General Data Protection Regulation (GDPR) applies. This is a condition to manage, not a blocker. In live use the AI reads enquiries for the same purpose the manager already reads them for, preparing a quotation; the legal basis is confirmed with the data protection officer. The safeguards are a data processing agreement with the vendor and the AI provider (Article 28 GDPR), data processed in the EU, and a contractual rule that customer data is not used to train their models. Past emails used for testing are anonymised first, removing names, addresses and numbers. The prototype avoids the question entirely by using only synthetic enquiries (Section 7.3). Before go-live, the data protection officer carries out a data protection impact assessment (DPIA, Article 35 GDPR), with support from the business analyst: what personal data is processed and why, whether all of it is needed, what could go wrong for the people concerned, and how that is prevented.</p>
+<h3>9.3 Where enquiries live, and joining scattered information</h3>
+<p>Today an enquiry rarely sits in one place. The first email lands in a manager's personal inbox, in Outlook or Gmail; missing details arrive in later replies, sometimes as new emails; and part of the requirement may be agreed in a call with the shipper. Two problems follow. A pilot reading six personal mailboxes is hard to set up and hard to govern, and the details of one enquiry are spread across several messages that must be put together correctly.</p>
+<ul>
+<li><b>One shared enquiry mailbox.</b> All enquiries go to a single team address (or are forwarded there), which is the only mailbox the pilot reads.</li>
+<li><b>An enquiry ID from the first email.</b> Nord Cargo, not the shipper, assigns an ID such as NC-1042 when the first email arrives, like a support ticket number. Every reply to the shipper carries it in the subject line, so the shipper's answers return with it, and email systems also link replies within a thread.</li>
+<li><b>The whole thread is read as one.</b> The AI reads all messages and attachments of an enquiry together and builds one record. Each value still quotes its source, now including which message it came from. If two messages disagree, for example an old and a new weight, the conflict is flagged and the manager decides.</li>
+<li><b>Unlinked messages are suggested, never merged silently.</b> A new email without the ID is matched on sender, cargo, route and dates; the AI proposes the likely enquiry and shows why, and the manager confirms.</li>
+<li><b>Calls stay outside Phase 1.</b> Transcripts often do not exist, and details agreed by phone sit in a manager's notes. In Phase 1 the manager adds a short note to the enquiry, which the AI reads like another message. Reading meeting transcripts is a later extension, with the enquiry ID placed in the meeting invitation.</li>
+</ul>
+<h3>9.4 Is past data good enough? (Phase 2)</h3>
+<p>If the evidence points to cost and rate support, the AI would draw on past bookings and their actual voyage costs. Reviewing live outputs is not enough to trust years of history, so three checks are made before that data is used:</p>
+<ul>
+<li><b>A sample check.</b> About 50 past enquiries are compared with what was entered in the platform, and the booked costs with the actual costs, to measure the real error rate.</li>
+<li><b>Automatic field rules.</b> The data dictionary (Section 9.1) catches obvious errors across the whole history, such as a weight without a unit or a port that does not exist.</li>
+<li><b>Human review of what is flagged.</b> Managers review only the records the rules and the sample flag, rather than re-checking everything by hand.</li>
+</ul>
 <h2 id="s7">10. Practitioner validation</h2>
 <p>Because public evidence is weak and the company is fictional, the key assumptions are being tested in conversations with practitioners on both sides of the market. Sellers (chartering managers) can explain why they believe they win; only buyers (cargo owners, EPC contractors and project forwarders) can explain why they chose a carrier. Questions ask about a recent real decision, such as a recent cargo won against other operators, and do not name the hypothesis, so that answers are not led. As of December 2026, eight practitioners have been contacted (Table 15).</p>
 </div>
@@ -553,6 +569,8 @@ T_{\text{payback}} = \frac{C_{\text{once}}}{NB}\ \text{years} \;=\; \frac{C_{\te
 <li><b>Adoption metrics.</b> Share of enquiries started from an AI draft, entry time with and without AI, and share of AI-filled fields changed, all at team level, with a weekly spot check of accepted drafts.</li>
 <li><b>EU AI Act.</b> The intake tool is most likely minimal risk, since its use matches none of the Act's high-risk categories; the AI-drafted missing-details request is reviewed and sent by the manager; classification to be confirmed with legal counsel.</li>
 <li><b>Prompt injection.</b> Rated medium; covered by treating email content as data, a source quote for every value with automatic flags, and human review, and tested in the prototype.</li>
+<li><b>Enquiry intake set-up.</b> A shared enquiry mailbox and an enquiry ID assigned on the first email; whole threads read as one record, conflicts flagged, unlinked messages confirmed by the manager; calls outside Phase 1.</li>
+<li><b>Past data quality.</b> A 50-enquiry sample check, automatic field rules and review of flagged records before past bookings are used in Phase 2.</li>
 <li><b>Training.</b> A hands-on session on the synthetic test set before the shadow weeks, teaching source quotes, flags and checking of critical fields; feedback through a one-click error report and a weekly check-in.</li>
 <li><b>Vendor dependency.</b> Rated medium; the contract secures data ownership and export, no model training on Nord Cargo's data, a cap on renewal price rises and exit support; synthetic data for acceptance testing, real enquiries for the pilot.</li>
 <li><b>Data for intake.</b> A written data dictionary of platform fields, a vendor interface to write into the platform, and test enquiries with known answers; past bookings are not needed until Phase 2.</li>
@@ -590,7 +608,7 @@ T_{\text{payback}} = \frac{C_{\text{once}}}{NB}\ \text{years} \;=\; \frac{C_{\te
 <li>Build the intake prototype, run it on the test set and report the results against the success criteria (Section 7).</li>
 <li>Obtain a vendor quotation to replace the cost estimates.</li>
 <li>Confirm the EU AI Act classification with legal counsel, and support the data protection officer with the DPIA.</li>
-<li>Complete data readiness: where enquiry emails are kept, attachment formats, how much history exists, and what the platform can export.</li>
+<li>Set up the shared enquiry mailbox and enquiry IDs, and measure the error rate of past entries on a sample of about 50 enquiries.</li>
 <li>Update all assumptions with practitioner input.</li>
 </ol>
 
