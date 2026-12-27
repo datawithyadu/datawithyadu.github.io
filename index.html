@@ -659,6 +659,7 @@
             <p class="project-meta">Breakbulk chartering &middot; Working paper, in progress</p>
           </div>
           <div>
+            <video class="project-video" src="nordcargo/teaser.mp4" autoplay muted loop playsinline preload="metadata" aria-label="25-second teaser: a breakbulk quote takes 2 to 5 days, only 1.5 to 2 hours of it is work, the rest is waiting" style="width:100%;height:auto;display:block;border:1px solid var(--line, #d9dde2);border-radius:6px;margin:0 0 1.1rem"></video>
             <p class="project-body">
               Where can AI shorten the time a breakbulk operator takes to send a first quotation, and how
               would it be introduced safely? A full analysis for a fictional operator: one clock for the delay,
@@ -946,5 +947,6 @@
   })();
 </script>
 
+<script>matchMedia('(prefers-reduced-motion: reduce)').matches&&document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true});</script>
 </body>
 </html>
