@@ -116,7 +116,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;m
 <div class="col">
 <h1>Where AI can speed up breakbulk quotations: an AI adoption case study</h1>
 <div class="sub">Nord Cargo, a fictional breakbulk chartering operator · Working paper</div>
-<div class="byline"><span>Yadukrishnan M, Business Analyst</span><span>Version 4.3 · 27 December 2026</span><span>Status: in progress (data readiness)</span></div>
+<div class="byline"><span>Yadukrishnan M, Business Analyst</span><span>Version 4.4 · 27 December 2026</span><span>Status: in progress (data readiness)</span></div>
 
 <figure style="margin:22px 0 0"><video autoplay muted loop playsinline preload="metadata" aria-label="25-second teaser of the case study's main finding" style="width:100%;height:auto;display:block;border:1px solid var(--line)"><source src="teaser.mp4" type="video/mp4"><source src="https://gcdn.picsart.com/media-engine/3cf57625-c24b-423d-a1e7-10213a214eea.mp4" type="video/mp4" onerror="this.closest('figure').style.display='none'"></video><figcaption>A 25-second summary of the main finding. The full analysis follows.</figcaption></figure>
 <div class="abs">
@@ -151,7 +151,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;m
 <tr><td data-l="Strand">Use cases and prioritisation</td><td data-l="Question">Which interventions help most, and which comes first?</td><td data-l="Status" class="c good">Complete</td></tr>
 <tr><td data-l="Strand">Business case</td><td data-l="Question">Is the pilot worth its cost, and in which cases?</td><td data-l="Status" class="c good">Complete</td></tr>
 <tr><td data-l="Strand">Prototype (proof of concept)</td><td data-l="Question">Can AI reliably handle real-world enquiry intake?</td><td data-l="Status" class="c">Designed</td></tr>
-<tr><td data-l="Strand">Adoption, risk and EU AI Act</td><td data-l="Question">How is it introduced safely and lawfully, and how are people brought along?</td><td data-l="Status" class="c">In progress</td></tr>
+<tr><td data-l="Strand">Adoption, risk and EU AI Act</td><td data-l="Question">How is it introduced safely and lawfully, and how are people brought along?</td><td data-l="Status" class="c good">Complete</td></tr>
 <tr><td data-l="Strand">Data readiness</td><td data-l="Question">Does the data the pilot needs exist, and is it good enough?</td><td data-l="Status" class="c">In progress</td></tr>
 </tbody></table></div>
 <div class="col">
@@ -455,7 +455,7 @@ T_{\text{payback}} = \frac{C_{\text{once}}}{NB}\ \text{years} \;=\; \frac{C_{\te
 <h3>7.4 Build and reporting</h3>
 <p>The prototype is a small Python application: an AI model reads each enquiry and returns a fixed structure of fields, each with its source text, plus a list of missing and implausible values and a drafted follow-up request. It is built with an AI coding assistant from the author's specification; the test set, answer sheets, success criteria and evaluation are the author's. Results are reported per field and per variation, including every miss and every flagged value, together with time and cost per enquiry, and are fed back into the business case and the risk assessment.</p>
 <h2 id="s6c">8. Adoption and change</h2>
-<p>A pilot only pays if people use it. This strand, in progress, covers the managers' likely concerns, how trust is built, and the risks and legal duties of introducing the pilot.</p>
+<p>A pilot only pays if people use it. This strand covers the managers' likely concerns, how trust is built, and the risks and legal duties of introducing the pilot.</p>
 <h3>8.1 First concern: can the output be trusted?</h3>
 <p>An experienced chartering manager's first worry is likely to be whether the AI has captured each enquiry correctly. The prototype's rules address this on the technical side: the AI never assumes or corrects a value, every value quotes the text it came from, and anything missing, implausible or conflicting is flagged for the manager (Section 7.2). Technical safeguards alone rarely create trust, however, so two adoption measures are added. For the first weeks the AI runs in <b>shadow mode</b>: it prepares a draft while the manager still enters the enquiry as before, and the two are compared, so the managers see the accuracy on their own enquiries before relying on it. These weeks are excluded from the speed measurement. In addition, the most sceptical senior manager is invited to help write test cases, so the tool is partly shaped by the people who will use it.</p>
 <h3>8.2 Second concern: will the AI replace me?</h3>
@@ -499,6 +499,14 @@ T_{\text{payback}} = \frac{C_{\text{once}}}{NB}\ \text{years} \;=\; \frac{C_{\te
 <li><b>Price.</b> A cap on price rises at renewal.</li>
 <li><b>Exit.</b> A clause under which the vendor supports a handover to another supplier for a set period. Together with the documented specification, field rules and test set, this keeps switching realistic.</li>
 </ul>
+<h3>8.10 Training</h3>
+<p>Managers are trained before the shadow weeks start, in a short hands-on session rather than a slide presentation. They work through the prototype's synthetic test set (Section 7.3), including the difficult cases: pounds versus tonnes, a decimal comma, a drawing that contradicts the email and a manipulative email. The session teaches three skills:</p>
+<ul>
+<li><b>Reading the source quotes.</b> Every value shows the words it came from; a value is checked against its quote, not trusted on its own.</li>
+<li><b>Handling flags.</b> What missing, implausible, ambiguous and conflicting mean, and what to do with each, including when to send the drafted missing-details request.</li>
+<li><b>Never accepting critical fields unchecked.</b> Weight, dimensions, ports and dates are always confirmed, and lifting and vessel-fit decisions stay with people.</li>
+</ul>
+<p>During the pilot, managers report problems with a one-click error report in the tool and a short weekly check-in with the head of chartering. Daily feedback forms are avoided because people stop filling them in, and productivity is never self-assessed per person, in line with the works council agreement (Section 8.3).</p>
 <h2 id="s6d">9. Data readiness</h2>
 <h3>9.1 What the intake pilot needs</h3>
 <p>The Phase 1 pilot needs less data than it first appears. It does not need past bookings, costs or vessel data; those matter for Phase 2 (cost and rate support). It needs three things:</p>
@@ -545,6 +553,7 @@ T_{\text{payback}} = \frac{C_{\text{once}}}{NB}\ \text{years} \;=\; \frac{C_{\te
 <li><b>Adoption metrics.</b> Share of enquiries started from an AI draft, entry time with and without AI, and share of AI-filled fields changed, all at team level, with a weekly spot check of accepted drafts.</li>
 <li><b>EU AI Act.</b> The intake tool is most likely minimal risk, since its use matches none of the Act's high-risk categories; the AI-drafted missing-details request is reviewed and sent by the manager; classification to be confirmed with legal counsel.</li>
 <li><b>Prompt injection.</b> Rated medium; covered by treating email content as data, a source quote for every value with automatic flags, and human review, and tested in the prototype.</li>
+<li><b>Training.</b> A hands-on session on the synthetic test set before the shadow weeks, teaching source quotes, flags and checking of critical fields; feedback through a one-click error report and a weekly check-in.</li>
 <li><b>Vendor dependency.</b> Rated medium; the contract secures data ownership and export, no model training on Nord Cargo's data, a cap on renewal price rises and exit support; synthetic data for acceptance testing, real enquiries for the pilot.</li>
 <li><b>Data for intake.</b> A written data dictionary of platform fields, a vendor interface to write into the platform, and test enquiries with known answers; past bookings are not needed until Phase 2.</li>
 <li><b>Data protection.</b> GDPR handled through a data processing agreement, EU processing, no model training on customer data, anonymised test emails and a DPIA before go-live.</li>
@@ -580,7 +589,7 @@ T_{\text{payback}} = \frac{C_{\text{once}}}{NB}\ \text{years} \;=\; \frac{C_{\te
 <li>Draw the to-be map once the prototype results are in (Figure 5).</li>
 <li>Build the intake prototype, run it on the test set and report the results against the success criteria (Section 7).</li>
 <li>Obtain a vendor quotation to replace the cost estimates.</li>
-<li>Complete the risk assessment for the Phase 1 pilot with a training plan; confirm the EU AI Act classification with legal counsel; support the data protection officer with the DPIA.</li>
+<li>Confirm the EU AI Act classification with legal counsel, and support the data protection officer with the DPIA.</li>
 <li>Complete data readiness: where enquiry emails are kept, attachment formats, how much history exists, and what the platform can export.</li>
 <li>Update all assumptions with practitioner input.</li>
 </ol>
