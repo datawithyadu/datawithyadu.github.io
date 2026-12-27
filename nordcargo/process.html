@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>As-is process map (BPMN) · Nord Cargo case study</title>
+<meta name="description" content="Interactive BPMN 2.0 map of the as-is process from enquiry to first quotation in the Nord Cargo AI adoption case study.">
+<link rel="stylesheet" href="https://unpkg.com/bpmn-js@17.11.1/dist/assets/diagram-js.css">
+<link rel="stylesheet" href="https://unpkg.com/bpmn-js@17.11.1/dist/assets/bpmn-js.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--mute:#555a60;--line:#cfd3d7;--blue:#1f4e8c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:15px/1.5 Inter,sans-serif;color:var(--ink);background:#fff}
+header{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+header h1{font-size:17px;font-weight:600;margin:0;flex:1 1 320px}
+a{color:var(--blue)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer;color:var(--ink);text-decoration:none}
+.btn:hover{border-color:var(--blue)}
+#canvas{position:absolute;top:var(--top,64px);left:0;right:0;bottom:44px}
+footer{position:absolute;bottom:0;left:0;right:0;height:44px;padding:11px 20px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#err{display:none;padding:20px;color:#a3122a}
+</style>
+</head>
+<body>
+<header id="hd">
+<h1>As-is process: enquiry to first quotation <span style="font-weight:400;color:var(--mute)">· BPMN 2.0</span></h1>
+<a class="btn" href="./">&larr; Case study</a>
+<button class="btn" id="fit" type="button">Fit to screen</button>
+<a class="btn" href="as-is.bpmn" download>Download .bpmn</a>
+</header>
+<div id="canvas" role="img" aria-label="Interactive BPMN map of the as-is quotation process"></div>
+<div id="err">The interactive map could not load. <a href="as-is.bpmn" download>Download the .bpmn file</a> and open it at demo.bpmn.io.</div>
+<footer>Drag to pan, scroll to zoom. To edit it, download the file and drop it onto <a href="https://demo.bpmn.io/" target="_blank" rel="noopener">demo.bpmn.io</a>. Times are assumptions to be validated; Nord Cargo is fictional.</footer>
+<script src="https://unpkg.com/bpmn-js@17.11.1/dist/bpmn-navigated-viewer.production.min.js"></script>
+<script>
+(async()=>{
+  const hd=document.getElementById('hd');
+  const setTop=()=>document.documentElement.style.setProperty('--top',hd.offsetHeight+'px');
+  setTop(); addEventListener('resize',setTop);
+  try{
+    const viewer=new BpmnJS({container:'#canvas'});
+    const xml=await (await fetch('as-is.bpmn')).text();
+    await viewer.importXML(xml);
+    const canvas=viewer.get('canvas'); canvas.zoom('fit-viewport','auto');
+    document.getElementById('fit').onclick=()=>canvas.zoom('fit-viewport','auto');
+    addEventListener('resize',()=>canvas.zoom('fit-viewport','auto'));
+  }catch(e){console.error(e);document.getElementById('canvas').style.display='none';document.getElementById('err').style.display='block';}
+})();
+</script>
+</body>
+</html>
