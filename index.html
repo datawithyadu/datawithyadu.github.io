@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yadukrishnan Mancherithody — Data Science &amp; Applied AI</title>
-<meta name="description" content="Yadukrishnan Mancherithody — data scientist and applied AI practitioner in Berlin. Agentic AI, multimodal deep learning, and cloud architecture projects.">
+<title>Yadukrishnan Mancherithody | Business Analyst, AI Adoption</title>
+<meta name="description" content="Business analyst in Berlin specialising in AI adoption. Finds where AI fits a business problem, builds the business case and plans the rollout.">
 <meta name="author" content="Yadukrishnan Mancherithody">
 <link rel="canonical" href="https://datawithyadu.github.io/">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Yadukrishnan Mancherithody — Data Science &amp; Applied AI">
-<meta property="og:description" content="Data scientist and applied AI practitioner in Berlin. Agentic AI, multimodal deep learning, and cloud architecture.">
+<meta property="og:title" content="Yadukrishnan Mancherithody | Business Analyst, AI Adoption">
+<meta property="og:description" content="Business analyst in Berlin specialising in AI adoption. Finds where AI fits a business problem, builds the business case and plans the rollout.">
 <meta property="og:url" content="https://datawithyadu.github.io/">
 <meta property="og:site_name" content="Yadukrishnan Mancherithody">
-<meta property="og:image" content="https://datawithyadu.github.io/og-image.png">
-<meta property="og:image:secure_url" content="https://datawithyadu.github.io/og-image.png">
+<meta property="og:image" content="https://datawithyadu.github.io/og-image.png?v=2">
+<meta property="og:image:secure_url" content="https://datawithyadu.github.io/og-image.png?v=2">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Yadukrishnan Mancherithody — data science and applied AI, Berlin">
+<meta property="og:image:alt" content="Yadukrishnan Mancherithody, Business Analyst for AI adoption, Berlin">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Yadukrishnan Mancherithody — Data Science &amp; Applied AI">
-<meta name="twitter:description" content="Data scientist and applied AI practitioner in Berlin. Agentic AI, multimodal deep learning, and cloud architecture.">
-<meta name="twitter:image" content="https://datawithyadu.github.io/og-image.png">
+<meta name="twitter:title" content="Yadukrishnan Mancherithody | Business Analyst, AI Adoption">
+<meta name="twitter:description" content="Business analyst in Berlin specialising in AI adoption. Finds where AI fits a business problem, builds the business case and plans the rollout.">
+<meta name="twitter:image" content="https://datawithyadu.github.io/og-image.png?v=2">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1626'/%3E%3Ctext x='50' y='68' font-family='Helvetica,Arial,sans-serif' font-size='54' font-weight='700' fill='%234fd8e4' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
 
@@ -41,7 +41,7 @@
     --line-soft:  #16283f;
     --text:       #e6eefa;
     --text-dim:   #93a8c4;
-    --text-faint: #64789a;
+    --text-faint: #7f93b4;
     --accent:     #4fd8e4;
     --accent-dim: #1f8fa0;
     --accent-glow: rgba(79, 216, 228, 0.14);
@@ -498,7 +498,7 @@
     font-size: clamp(1.15rem, 2.4vw, 1.45rem);
     line-height: 1.55;
     color: var(--text);
-    max-width: 22ch;
+    max-width: 28ch;
     margin: 0;
     font-family: var(--f-display);
     font-weight: 500;
@@ -552,6 +552,62 @@
     flex-wrap: wrap;
   }
 
+
+  /* ---------- positioning, approach, case study ---------- */
+
+  section[id] { scroll-margin-top: 60px; }
+  .sec-head h2 { line-height: 1.2; }
+  .track .step-what { color: var(--text); margin: 0.3rem 0 0; }
+  .track .step-detail { margin: 0.25rem 0 0; }
+  .hero-role {
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-size: clamp(1.3rem, 3.2vw, 1.95rem);
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    max-width: 30ch;
+    margin: 1.7rem 0 0;
+    text-wrap: balance;
+  }
+  .sec-intro { max-width: var(--measure); color: var(--text-dim); margin: -1.2rem 0 2.4rem; }
+
+  .method { list-style: none; counter-reset: m; margin: 0; padding: 0; border-top: 1px solid var(--line-soft); }
+  .method li {
+    counter-increment: m;
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
+    gap: 0.5rem clamp(1rem, 2.5vw, 2rem);
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .method li::before { content: counter(m); font-family: var(--f-mono); font-size: 0.95rem; color: var(--accent); line-height: 1.7; }
+  .method h3 { font-family: var(--f-display); font-weight: 600; font-size: 1.12rem; line-height: 1.45; letter-spacing: -0.015em; margin: 0; }
+  .method p { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--text-dim); }
+  .method .eg { color: var(--text); }
+  .method .eg span { display: block; font-family: var(--f-mono); font-size: 0.7rem; color: var(--text-faint); }
+
+  .case { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .case h2 { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.6rem, 3.6vw, 2.2rem); line-height: 1.18; letter-spacing: -0.025em; margin: 0.9rem 0 1.2rem; text-wrap: balance; }
+  .case p:not(.eyebrow) { color: var(--text-dim); margin: 0 0 1rem; }
+  .case .links { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+  .case .links .project-link { margin-top: 0.3rem; }
+  .project-video { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+
+  .project > div > .project-notes:first-child { margin-top: 0; }
+  .project-notes strong { color: var(--text); font-weight: 500; }
+  .also { color: var(--text-dim); max-width: var(--measure); margin: 2rem 0 0; }
+  .also a, .certs a { color: var(--accent); text-decoration-color: var(--accent-dim); text-underline-offset: 3px; }
+  .certs { list-style: none; margin: 0.4rem 0 0; padding: 0; font-size: 0.97rem; line-height: 1.5; color: var(--text-dim); }
+  .certs li + li { margin-top: 0.45rem; }
+
+  @media (min-width: 821px) { .capabilities { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 820px) {
+    .case { grid-template-columns: 1fr; }
+    .method li { grid-template-columns: 2rem minmax(0, 1fr); }
+    .method li > p { grid-column: 2; }
+  }
+
   /* ---------- motion ---------- */
 
   /* Content is visible by default; only a page that has confirmed JS is
@@ -576,7 +632,9 @@
     .nav-links { gap: 1rem; }
   }
   @media (max-width: 560px) {
-    .nav-links a:first-child { display: none; }
+    .nav-mark { display: none; }
+    .nav-inner { justify-content: center; }
+    .nav-links { gap: 0.85rem; font-size: 0.66rem; letter-spacing: 0.04em; }
     .channel { flex-direction: column; gap: 0.35rem; }
     .channel-val { text-align: left; }
   }
@@ -590,13 +648,15 @@
 </head>
 <body>
 
-<a class="skip" href="#work">Skip to work</a>
+<a class="skip" href="#approach">Skip to content</a>
 
 <header class="nav">
   <div class="shell nav-inner">
     <a class="nav-mark" href="#top">datawith<span>yadu</span></a>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#work">Work</a>
+      <a href="#approach">Approach</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -607,196 +667,209 @@
 
   <section class="hero">
     <div class="shell">
-      <p class="eyebrow">Berlin, Germany</p>
+      <p class="eyebrow">Business Analyst &middot; AI Adoption</p>
       <h1>Yadukrishnan<br>Mancherithody<span class="quiet">.</span></h1>
+      <p class="hero-role">I work out where AI fits a business problem, and where a simpler fix will do.</p>
       <p class="hero-lede">
-        Data scientist and <strong>applied AI practitioner</strong> with five years in business
-        analysis behind me. I build agentic and multimodal systems, and I translate what they
-        actually cost, break on, and are worth into language a business can act on.
+        Business analyst with <strong>nearly five years of experience</strong>, mostly in shipping and
+        logistics software, from first requirements to go-live. I use data to understand a problem and to show whether a
+        change is worth making. My MSc in Data Science helps me ask the right questions about AI and explain
+        the answers in plain language.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#work">See the work</a>
-        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        <a class="btn btn-primary" href="/nordcargo/">Read the AI case study</a>
+        <a class="btn btn-ghost" href="#experience">See my experience</a>
       </div>
 
       <dl class="facts">
         <div class="fact">
           <dt>Focus</dt>
-          <dd>Agentic &amp; multimodal AI</dd>
+          <dd>Business analysis, data and AI adoption</dd>
         </div>
         <div class="fact">
-          <dt>Background</dt>
-          <dd>5 yrs business analysis</dd>
+          <dt>Industry</dt>
+          <dd>Shipping, logistics and ERP</dd>
         </div>
         <div class="fact">
-          <dt>Education</dt>
-          <dd>MSc Data Science</dd>
+          <dt>Qualifications</dt>
+          <dd>MBA, MSc Data Science, Certified Scrum Master</dd>
         </div>
         <div class="fact">
           <dt>Open to</dt>
-          <dd>Business Analyst &middot; AI Specialist &middot; AI Consulting</dd>
+          <dd>Business Analyst, AI Adoption, Product, Project and Scrum Master roles</dd>
         </div>
       </dl>
     </div>
   </section>
 
-  <section id="work">
+  <section id="approach">
     <div class="shell">
       <div class="sec-head reveal">
         <div>
-          <p class="eyebrow">Selected work</p>
-          <h2>Six projects, six different problems</h2>
+          <p class="eyebrow">Approach</p>
+          <h2>How I decide whether AI belongs in a process</h2>
         </div>
-        <p class="sec-note">2024 &ndash; 2026</p>
+      </div>
+      <p class="sec-intro reveal">
+        The examples come from my Nord Cargo case study, which follows a fictional breakbulk shipping
+        operator that takes too long to send quotations. Its figures are labelled assumptions.
+      </p>
+
+      <ol class="method">
+        <li class="reveal">
+          <h3>Define the problem</h3>
+          <p>Agree what is slow or costly, who it hurts, and one measure everyone accepts.</p>
+          <p class="eg"><span>Nord Cargo</span>Time from the customer's enquiry to the first quotation.</p>
+        </li>
+        <li class="reveal">
+          <h3>Map the process</h3>
+          <p>Walk through each step, its owner, its working time and its waiting time.</p>
+          <p class="eg"><span>Nord Cargo</span>Only 1.5&ndash;2 hours of a 2&ndash;5 day cycle is hands-on work. The rest is waiting.</p>
+        </li>
+        <li class="reveal">
+          <h3>Compare the options</h3>
+          <p>Rule out anything too risky, then score AI use cases against an option without AI.</p>
+          <p class="eg"><span>Nord Cargo</span>A simple checklist scored 3.90. The best AI use case scored 4.00.</p>
+        </li>
+        <li class="reveal">
+          <h3>Test the business case</h3>
+          <p>Count margin, include running costs, and check what happens if the main assumption is wrong.</p>
+          <p class="eg"><span>Nord Cargo</span>Payback in about 4 months if faster quotes win cargo, 7.5 years if they don't.</p>
+        </li>
+        <li class="reveal">
+          <h3>Plan the adoption</h3>
+          <p>Decide who reviews the AI's output, how people learn to trust it, and what the rules require.</p>
+          <p class="eg"><span>Nord Cargo</span>A trial alongside the manual process, with the works council involved before it starts.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="case-study">
+    <div class="shell">
+      <div class="case reveal">
+        <div>
+          <p class="eyebrow">Case study &middot; In progress</p>
+          <h2>Nord Cargo: where AI can speed up breakbulk quotations</h2>
+          <p>
+            An expanded portfolio version of an AI adoption assessment I worked on at Admaren. It covers
+            the process map, fourteen candidate AI use cases and one non-AI alternative, the business case,
+            the prototype design and an adoption plan for a German workplace.
+          </p>
+          <p>
+            It recommends recording quotation times and loss reasons first, at almost no cost, and letting
+            that evidence choose the pilot. I am now checking the assumptions with industry practitioners.
+          </p>
+          <p class="links">
+            <a class="project-link" href="/nordcargo/">Read the case study</a>
+            <a class="project-link" href="https://github.com/datawithyadu/nordcargo-ai-adoption-assessment" target="_blank" rel="noopener">Project files on GitHub</a>
+          </p>
+        </div>
+        <video class="project-video" autoplay muted loop playsinline preload="metadata" aria-label="25-second teaser: a breakbulk quote takes 2 to 5 days, only 1.5 to 2 hours of it is work, the rest is waiting"><source src="nordcargo/teaser.mp4" type="video/mp4"><source src="https://gcdn.picsart.com/media-engine/3cf57625-c24b-423d-a1e7-10213a214eea.mp4" type="video/mp4" onerror="this.parentNode.style.display='none'"></video>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="shell">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Experience</p>
+          <h2>Business analysis, from requirements to go-live</h2>
+        </div>
+        <p class="sec-note">2021 &ndash; 2025</p>
       </div>
 
       <div class="projects">
-
         <article class="project reveal">
           <div>
-            <p class="project-label">AI adoption &middot; Business analysis</p>
-            <h3>Nord Cargo: AI Adoption Case Study</h3>
-            <p class="project-meta">Breakbulk chartering &middot; Working paper, in progress</p>
+            <p class="project-label">Sept 2022 &ndash; Aug 2025</p>
+            <h3>Business Analyst</h3>
+            <p class="project-meta">Admaren Tech Private Limited</p>
           </div>
           <div>
-            <video class="project-video" autoplay muted loop playsinline preload="metadata" aria-label="25-second teaser: a breakbulk quote takes 2 to 5 days, only 1.5 to 2 hours of it is work, the rest is waiting" style="width:100%;height:auto;display:block;border:1px solid var(--line, #d9dde2);border-radius:6px;margin:0 0 1.1rem"><source src="nordcargo/teaser.mp4" type="video/mp4"><source src="https://gcdn.picsart.com/media-engine/3cf57625-c24b-423d-a1e7-10213a214eea.mp4" type="video/mp4" onerror="this.parentNode.style.display='none'"></video>
-            <p class="project-body">
-              Where can AI shorten the time a breakbulk operator takes to send a first quotation, and how
-              would it be introduced safely? A full analysis for a fictional operator: one clock for the delay,
-              an as-is BPMN map, fourteen use cases scored behind a risk gate, a margin-based business case,
-              and an adoption plan built for German companies.
-            </p>
             <ul class="project-notes">
-              <li>The process map shows that only about 1.5&ndash;2 hours of a 2&ndash;5 day cycle is hands-on work; the rest is waiting at hand-offs, so automating the checks alone would barely move the clock.</li>
-              <li>A simple non-AI checklist scored almost as high as the best AI use case, and the business case is stress-tested: about 4 months payback if faster quotes win cargo, 7.5 years if they don't.</li>
-              <li>Adoption covers trust (shadow mode), fear of replacement, works council co-determination, GDPR and a DPIA, with a fair test that compares enquiries rather than people.</li>
+              <li><strong>AI adoption:</strong> assessed the quotation process of the company's breakbulk chartering platform for AI and presented the result to the CEO with the team, ahead of implementation.</li>
+              <li><strong>Product delivery:</strong> single point of contact between the customer and a 12-member engineering, QA and design team for Cargo Centrum Marketplace, built from scratch to a live product.</li>
+              <li><strong>Scrum Master:</strong> ran all Scrum events for the CoEMS chartering platform (about 30 people, two-week sprints). Introduced a shared sprint dashboard, velocity-based estimation and sign-offs to limit scope creep.</li>
+              <li><strong>Reporting:</strong> connected the platform database to Power BI, which cut weekly reporting from about 3 hours to 5&ndash;10 minutes. Sales used the dashboards to target offers and win more repeat buyers.</li>
             </ul>
-            <div class="stack">
-              <span>BPMN 2.0</span><span>Business case</span><span>Use-case scoring</span><span>GDPR</span><span>EU AI Act</span><span>Python prototype (in progress)</span>
-            </div>
-            <a class="project-link" href="/nordcargo/">Read the case study</a>
           </div>
         </article>
 
         <article class="project reveal">
           <div>
-            <p class="project-label">Retrieval-augmented generation</p>
-            <h3>RAG Knowledge System</h3>
-            <p class="project-meta">Question answering over PDFs &middot; Parent&ndash;child retrieval</p>
+            <p class="project-label">Jun 2021 &ndash; Sept 2022</p>
+            <h3>Business Analyst</h3>
+            <p class="project-meta">Rawdata Technologies</p>
           </div>
           <div>
-            <p class="project-body">
-              Ask questions against a library of PDFs and get answers grounded in the source text,
-              with the passages they came from. Built to test one question properly: does chunking
-              strategy actually matter, and by how much? Small child chunks are embedded and searched;
-              the larger parent passages they belong to are what the model answers from.
-            </p>
             <ul class="project-notes">
-              <li>Benchmarked seven chunking strategies on a real corpus. Parent&ndash;child kept 15 of 15 test facts intact in 83 chunks; sliding window matched that retention but needed 802 &mdash; roughly ten times the embedding cost.</li>
-              <li>Multi-part questions are split into sub-questions and retrieved separately, so a combined query doesn't land between two topics and match neither. Every failure path falls back to a single query.</li>
-              <li>Caveats reported with the results rather than buried: structure-aware chunking is unusable on extracted PDF text, and differences at n=15 are flagged as noise.</li>
+              <li><strong>ERP modules:</strong> owned quotation, booking, bill of lading and EGM/IGM (customs manifests) in inTEUtion, a shipping ERP with 200+ users, from requirements and functional specification through UAT to go-live.</li>
+              <li><strong>Coordination:</strong> worked with 10&ndash;15 developers and testers and the client's sales, documentation and IT teams.</li>
+              <li><strong>Scope control:</strong> had customers sign off twice, first the requirement and then the proposed solution, which reduced changes during development and before UAT.</li>
             </ul>
-            <div class="stack">
-              <span>Python</span><span>FastAPI</span><span>LangChain</span><span>Chroma</span><span>OpenAI</span><span>AWS S3</span><span>uv</span>
-            </div>
-            <a class="project-link" href="https://github.com/datawithyadu/RAG-Based-Intelligent-Knowledge-system" target="_blank" rel="noopener">Code on GitHub</a>
           </div>
         </article>
 
         <article class="project reveal">
           <div>
-            <p class="project-label">Agentic AI</p>
-            <h3>Smart Task Planner</h3>
-            <p class="project-meta">ReAct agent &middot; Notion-backed notes</p>
+            <p class="project-label">Feb 2021 &ndash; Jun 2021</p>
+            <h3>Project Coordinator</h3>
+            <p class="project-meta">Cybaze Technologies Pvt. Ltd</p>
+          </div>
+          <div>
+            <ul class="project-notes">
+              <li>Coordinated scope, timelines and requirements for several client projects at once, as the main client contact.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="shell">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Study projects</p>
+          <h2>Two AI projects, and what they mean for a business</h2>
+        </div>
+      </div>
+
+      <div class="projects">
+        <article class="project reveal">
+          <div>
+            <p class="project-label">Finding answers in documents</p>
+            <h3>Document Question Assistant</h3>
+            <p class="project-meta">Portfolio project</p>
           </div>
           <div>
             <p class="project-body">
-              A ReAct agent that reads, writes and retires notes in a live Notion workspace.
-              Built on LangGraph with Groq's llama-3.1-8b-instant, with three tools the model
-              can reach for: <em>get_notes</em>, <em>add_notes</em>, and a search-then-trash tool.
+              An assistant that answers questions from PDF documents and shows the passages it used. I compared
+              seven ways of preparing the documents. The best one kept all 15 test facts intact using about a
+              tenth of the text pieces another method needed. For a business, that means testing the cheaper
+              option before paying for the bigger one.
             </p>
-            <ul class="project-notes">
-              <li>Shipped through Notion's 2025-09-03 API migration, moving the integration from the databases endpoints to data sources.</li>
-              <li>Evaluation finding: debugging through the full agent loop resent the tool schema and the whole conversation on every cycle. Testing tools directly against <em>.invoke()</em> cut the cost of the same debugging work to near zero &mdash; without changing the architecture.</li>
-            </ul>
-            <div class="stack">
-              <span>Python</span><span>LangGraph</span><span>LangChain</span><span>Groq</span><span>Notion API</span><span>uv</span>
-            </div>
-            <a class="project-link" href="https://github.com/datawithyadu/Notion_planner-ReAct_Agent" target="_blank" rel="noopener">Code on GitHub</a>
+            <a class="project-link" href="https://github.com/datawithyadu/RAG-Based-Intelligent-Knowledge-system" target="_blank" rel="noopener">View on GitHub</a>
           </div>
         </article>
 
         <article class="project reveal">
           <div>
-            <p class="project-label">Research</p>
-            <h3>Multimodal Automotive Defect Analysis</h3>
-            <p class="project-meta">MSc thesis &middot; Complaint text + damage images</p>
+            <p class="project-label">Combining photos and reports</p>
+            <h3>AI Damage Assessment</h3>
+            <p class="project-meta">Master's thesis</p>
           </div>
           <div>
             <p class="project-body">
-              Master's thesis on classifying automotive defects from two signals that are usually
-              handled separately: the free-text complaint a customer writes, and the photograph of
-              the damage itself. The work compares text-only, image-only and fused models on the
-              same task.
+              Photos alone often misjudge borderline vehicle damage. Adding the written report raised accuracy
+              from 70% to 73%, with the biggest gain on the hardest cases. For a business, that shows which
+              data to collect and where a person still needs to check.
             </p>
-            <ul class="project-notes">
-              <li>Fifty-nine pages, thirteen tables, forty-five citations; architecture diagrams rebuilt from scratch in TikZ.</li>
-              <li>Condensed into a journal-format paper prepared to Elsevier's Engineering Applications of Artificial Intelligence requirements.</li>
-              <li>Bibliography audited source by source, with misattributed citations traced and replaced.</li>
-            </ul>
-            <div class="stack">
-              <span>PyTorch</span><span>Transformers</span><span>Multimodal fusion</span><span>Python</span><span>LaTeX</span>
-            </div>
-            <a class="project-link" href="https://github.com/datawithyadu/Multimodal-Automotive-Defect-Analysis" target="_blank" rel="noopener">Code on GitHub</a>
+            <a class="project-link" href="https://github.com/datawithyadu/Multimodal-Automotive-Defect-Analysis" target="_blank" rel="noopener">View on GitHub</a>
           </div>
         </article>
-
-        <article class="project reveal">
-          <div>
-            <p class="project-label">Cloud architecture</p>
-            <h3>Student Records Platform</h3>
-            <p class="project-meta">AWS Academy capstone &middot; Four phases</p>
-          </div>
-          <div>
-            <p class="project-body">
-              A web application for student records, architected end to end on AWS across four
-              delivery phases &mdash; from a single-instance prototype to a load-balanced,
-              auto-scaling deployment with secrets kept out of the codebase.
-            </p>
-            <ul class="project-notes">
-              <li>VPC networking, RDS for persistence, EC2 behind an Application Load Balancer with an Auto Scaling group.</li>
-              <li>CloudWatch for monitoring and alarms; Secrets Manager for database credentials.</li>
-              <li>Completed with the optional bonus components on top of the required scope.</li>
-            </ul>
-            <div class="stack">
-              <span>AWS VPC</span><span>EC2</span><span>RDS</span><span>ALB</span><span>Auto Scaling</span><span>CloudWatch</span><span>Secrets Manager</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project reveal">
-          <div>
-            <p class="project-label">Deep learning &middot; Team</p>
-            <h3>Audio-Visual Event Localization</h3>
-            <p class="project-meta">AVE dataset &middot; BiLSTM with audio-guided attention</p>
-          </div>
-          <div>
-            <p class="project-body">
-              Team project on localizing events in video by using sound and vision together:
-              an audio-guided attention mechanism weights the visual features, and a bidirectional
-              LSTM reads the resulting sequence to decide what is happening, and when.
-            </p>
-            <ul class="project-notes">
-              <li>Trained and evaluated on the AVE benchmark dataset.</li>
-              <li>My contribution ran to debugging the training pipeline and validating results across runs.</li>
-            </ul>
-            <div class="stack">
-              <span>PyTorch</span><span>BiLSTM</span><span>Attention</span><span>Audio-visual</span>
-            </div>
-            <a class="project-link" href="https://github.com/datawithyadu/Audio_Visual_Event_Localization" target="_blank" rel="noopener">Code on GitHub</a>
-          </div>
-        </article>
-
       </div>
     </div>
   </section>
@@ -806,64 +879,76 @@
       <div class="sec-head reveal">
         <div>
           <p class="eyebrow">About</p>
-          <h2>I came to AI from the business side of the table</h2>
+          <h2>I came to AI from the business side</h2>
         </div>
       </div>
 
       <div class="about reveal">
         <div class="about-col">
           <p>
-            For five years my job was to sit between people who needed something and the systems
-            that were supposed to deliver it &mdash; writing the requirements, wiring up the KPIs,
-            keeping ERP rollouts honest across logistics operations.
+            My job has been to sit between the people who need something and the team building it, and to make
+            sure both mean the same thing.
           </p>
           <p>
-            That work taught me the part of AI projects that models don't cover: a system is only
-            useful if someone can explain what it does, what it costs to run, and what happens when
-            it is wrong. So when I moved into data science, I kept the habit. I finished an MSc in
-            Data Science in Berlin with a thesis on multimodal defect classification, and I have
-            been building agentic systems since &mdash; each one with a written evaluation cycle covering
-            architecture decisions, token economics, and the trade-offs I would revisit.
+            While working on shipping platforms, I saw what happens when software replaces email with
+            structured forms. The data gets better, but operators end up typing in details from incomplete
+            customer messages and chasing whatever is missing. That looked like a real opening for AI, and I
+            wanted to understand it well enough to say where it would help.
           </p>
           <p>
-            I am looking for Business Analyst, AI Specialist and AI consulting roles in Germany
-            &mdash; work where both halves of that background get used: building the thing, and
-            making the case for it.
+            So I moved to Berlin for an MSc in Data Science. I am now looking for a role in Germany where I
+            can help a company choose the right AI use cases, make the case for them, and get people using them.
           </p>
         </div>
 
         <div class="track">
-          <p class="track-title">Trajectory</p>
-          <div class="step">
-            <p class="step-when">Five years</p>
-            <p class="step-what">Business Analyst</p>
-            <p class="step-detail">Logistics and operations. Process translation, stakeholder coordination, KPI frameworks, ERP systems, SQL and Power BI.</p>
-          </div>
-          <div class="step">
-            <p class="step-when">Transition</p>
-            <p class="step-what">MSc Data Science</p>
-            <p class="step-detail">University of Europe for Applied Sciences, Berlin. Machine learning through deep learning and generative AI.</p>
-          </div>
+          <p class="track-title">Education and certificates</p>
           <div class="step now">
-            <p class="step-when">Now</p>
-            <p class="step-what">Applied &amp; agentic AI</p>
-            <p class="step-detail">LangGraph and LangChain agents, RAG architectures, multimodal models &mdash; built, measured, and written up.</p>
+            <p class="step-when">2025 &ndash; 2026</p>
+            <p class="step-what">MSc Data Science</p>
+            <p class="step-detail">University of Europe for Applied Sciences, Berlin</p>
+          </div>
+          <div class="step">
+            <p class="step-when">2018 &ndash; 2020</p>
+            <p class="step-what">Master of Business Administration</p>
+            <p class="step-detail">Christ University, Bangalore</p>
+          </div>
+          <div class="step">
+            <p class="step-when">Certificates</p>
+            <ul class="certs">
+              <li>Certified Scrum Master, Scrum Alliance, 2024</li>
+              <li><a href="https://www.credly.com/go/batj87LS" target="_blank" rel="noopener">Data Science &amp; ML Certified User</a>, Illinois Tech, 2026</li>
+              <li><a href="https://coursera.org/verify/SRK2DPAZ3SL2" target="_blank" rel="noopener">Managing Project Risks and Changes</a>, UC Irvine, 2024</li>
+              <li><a href="https://coursera.org/verify/F2WWSPVBEFXF" target="_blank" rel="noopener">Agile Project Management</a>, Google, 2023</li>
+            </ul>
           </div>
         </div>
       </div>
 
       <div class="capabilities reveal">
         <div class="cap">
-          <h3>Build</h3>
-          <p>Python, PyTorch, LangGraph, LangChain, RAG pipelines, agent tooling, MLflow experiment tracking.</p>
+          <h3>Business analysis</h3>
+          <p>Requirements elicitation, process modelling, user stories, gap analysis, functional specifications, UAT.</p>
         </div>
         <div class="cap">
-          <h3>Deploy</h3>
-          <p>AWS &mdash; VPC, EC2, RDS, load balancing and auto scaling, CloudWatch, Secrets Manager.</p>
+          <h3>AI adoption</h3>
+          <p>Use-case prioritisation, business cases (ROI), AI requirements and acceptance criteria, AI evaluation, human review.</p>
         </div>
         <div class="cap">
-          <h3>Translate</h3>
-          <p>Requirements and process mapping, KPI frameworks, stakeholder communication, SQL and Power BI reporting.</p>
+          <h3>Product and project</h3>
+          <p>Backlog prioritisation, prototyping, customer sprint reviews, scope and timelines, risk and change management.</p>
+        </div>
+        <div class="cap">
+          <h3>Scrum and agile</h3>
+          <p>Scrum events, Kanban, SAFe, Jira (JQL and reports), Confluence.</p>
+        </div>
+        <div class="cap">
+          <h3>AI governance</h3>
+          <p>EU AI Act, GDPR, bias and fairness, explainability. Worked through in the Nord Cargo case study.</p>
+        </div>
+        <div class="cap">
+          <h3>Data and reporting</h3>
+          <p>Power BI dashboards, SQL, Tableau, KPI definition, and Python for data analysis.</p>
         </div>
       </div>
     </div>
@@ -876,12 +961,11 @@
           <p class="eyebrow">Contact</p>
           <h2>Let's talk</h2>
         </div>
-        <p class="sec-note">Open to roles &amp; collaborations</p>
       </div>
 
       <div class="contact-grid reveal">
         <p class="contact-lede">
-          If you are hiring for applied AI, or want a second opinion on an agent build, write to me.
+          Hiring a business analyst, or trying to work out where AI would actually help your team? Write to me.
         </p>
 
         <div class="channels">
@@ -889,21 +973,21 @@
             <span class="channel-key">Email</span>
             <span class="channel-val">yadukrishnan152@gmail.com</span>
           </a>
-          <a class="channel" href="https://github.com/datawithyadu" target="_blank" rel="noopener noreferrer">
-            <span class="channel-key">GitHub</span>
-            <span class="channel-val">github.com/datawithyadu</span>
-          </a>
           <a class="channel" href="https://www.linkedin.com/in/yadukrishnan-m-data" target="_blank" rel="noopener noreferrer">
             <span class="channel-key">LinkedIn</span>
             <span class="channel-val">in/yadukrishnan-m-data</span>
+          </a>
+          <a class="channel" href="https://github.com/datawithyadu" target="_blank" rel="noopener noreferrer">
+            <span class="channel-key">GitHub</span>
+            <span class="channel-val">github.com/datawithyadu</span>
           </a>
           <div class="channel">
             <span class="channel-key">Based in</span>
             <span class="channel-val">Berlin, Germany</span>
           </div>
           <div class="channel">
-            <span class="channel-key">Status</span>
-            <span class="channel-val">Open to opportunities</span>
+            <span class="channel-key">Languages</span>
+            <span class="channel-val">English (C2), German (A2)</span>
           </div>
         </div>
       </div>
