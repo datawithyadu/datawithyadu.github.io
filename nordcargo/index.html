@@ -116,7 +116,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;m
 <div class="col">
 <h1>Where AI can speed up breakbulk quotations: an AI adoption case study</h1>
 <div class="sub">Nord Cargo, a fictional breakbulk chartering operator · Working paper</div>
-<div class="byline"><span>Yadukrishnan M, Business Analyst</span><span>Version 4.2 · 27 December 2026</span><span>Status: in progress (data readiness)</span></div>
+<div class="byline"><span>Yadukrishnan M, Business Analyst</span><span>Version 4.3 · 27 December 2026</span><span>Status: in progress (data readiness)</span></div>
 
 <figure style="margin:22px 0 0"><video autoplay muted loop playsinline preload="metadata" aria-label="25-second teaser of the case study's main finding" style="width:100%;height:auto;display:block;border:1px solid var(--line)"><source src="teaser.mp4" type="video/mp4"><source src="https://gcdn.picsart.com/media-engine/3cf57625-c24b-423d-a1e7-10213a214eea.mp4" type="video/mp4" onerror="this.closest('figure').style.display='none'"></video><figcaption>A 25-second summary of the main finding. The full analysis follows.</figcaption></figure>
 <div class="abs">
@@ -491,6 +491,14 @@ T_{\text{payback}} = \frac{C_{\text{once}}}{NB}\ \text{years} \;=\; \frac{C_{\te
 <li><b>A person reviews every output</b> before it is used, and no estimate ever enters a lifting or vessel-fit check (Section 5.2).</li>
 </ul>
 <p>The prototype's test set includes manipulative emails (Table 14, variation 8) to show that these controls hold.</p>
+<h3>8.9 Vendor dependency</h3>
+<p>The pilot would be built and run by the SaaS platform vendor (Section 6.4). The vendor already hosts every enquiry, so what matters is not access but what it may do with the data and how freely Nord Cargo can leave. Synthetic enquiries are used for the vendor's acceptance test before go-live; the pilot itself runs on real enquiries, because only real enquiries give a real time to first quotation, win rate and adoption data. The risk is rated <b>medium</b>: once managers rely on the tool every day, a price rise at renewal or a change in the vendor's roadmap would be hard to refuse. Four safeguards are agreed in the contract before the pilot starts:</p>
+<ul>
+<li><b>Data and ownership.</b> Nord Cargo owns its enquiry data, the AI's outputs, the test set and the field rules, and can export them in a standard format at any time.</li>
+<li><b>Data use.</b> Under the data processing agreement (Section 9.2), the vendor and its AI model provider process data only on Nord Cargo's instructions, in the EU, and never use it to train their models.</li>
+<li><b>Price.</b> A cap on price rises at renewal.</li>
+<li><b>Exit.</b> A clause under which the vendor supports a handover to another supplier for a set period. Together with the documented specification, field rules and test set, this keeps switching realistic.</li>
+</ul>
 <h2 id="s6d">9. Data readiness</h2>
 <h3>9.1 What the intake pilot needs</h3>
 <p>The Phase 1 pilot needs less data than it first appears. It does not need past bookings, costs or vessel data; those matter for Phase 2 (cost and rate support). It needs three things:</p>
@@ -537,6 +545,7 @@ T_{\text{payback}} = \frac{C_{\text{once}}}{NB}\ \text{years} \;=\; \frac{C_{\te
 <li><b>Adoption metrics.</b> Share of enquiries started from an AI draft, entry time with and without AI, and share of AI-filled fields changed, all at team level, with a weekly spot check of accepted drafts.</li>
 <li><b>EU AI Act.</b> The intake tool is most likely minimal risk, since its use matches none of the Act's high-risk categories; the AI-drafted missing-details request is reviewed and sent by the manager; classification to be confirmed with legal counsel.</li>
 <li><b>Prompt injection.</b> Rated medium; covered by treating email content as data, a source quote for every value with automatic flags, and human review, and tested in the prototype.</li>
+<li><b>Vendor dependency.</b> Rated medium; the contract secures data ownership and export, no model training on Nord Cargo's data, a cap on renewal price rises and exit support; synthetic data for acceptance testing, real enquiries for the pilot.</li>
 <li><b>Data for intake.</b> A written data dictionary of platform fields, a vendor interface to write into the platform, and test enquiries with known answers; past bookings are not needed until Phase 2.</li>
 <li><b>Data protection.</b> GDPR handled through a data processing agreement, EU processing, no model training on customer data, anonymised test emails and a DPIA before go-live.</li>
 <li><b>Ownership and fallback.</b> The head of chartering owns the tool, with IT and the vendor in supporting roles; the manual process stays ready, one time-boxed fix round is allowed, then the pilot stops if targets are still missed.</li>
@@ -571,7 +580,7 @@ T_{\text{payback}} = \frac{C_{\text{once}}}{NB}\ \text{years} \;=\; \frac{C_{\te
 <li>Draw the to-be map once the prototype results are in (Figure 5).</li>
 <li>Build the intake prototype, run it on the test set and report the results against the success criteria (Section 7).</li>
 <li>Obtain a vendor quotation to replace the cost estimates.</li>
-<li>Complete the risk assessment for the Phase 1 pilot: vendor dependency and governance, and training; confirm the EU AI Act classification with legal counsel; support the data protection officer with the DPIA.</li>
+<li>Complete the risk assessment for the Phase 1 pilot with a training plan; confirm the EU AI Act classification with legal counsel; support the data protection officer with the DPIA.</li>
 <li>Complete data readiness: where enquiry emails are kept, attachment formats, how much history exists, and what the platform can export.</li>
 <li>Update all assumptions with practitioner input.</li>
 </ol>
