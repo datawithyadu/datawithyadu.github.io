@@ -140,19 +140,19 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;m
 <div class="tile"><b>4 months vs 7.5 years</b><span>payback of the pilot, depending on whether faster quotations actually win cargo</span></div>
 </div>
 <p class="rec"><b>Recommendation.</b> Record quotation times and loss reasons for two to three months at almost no cost, then pilot the use case that matches the main loss reason on randomly assigned enquiries, and roll out only if the targets and quality guardrails hold.</p>
-<ul class="chips" aria-label="What the study covers"><li>Problem definition</li><li>BPMN process map</li><li>Use-case scoring</li><li>Business case</li><li>Adoption, works council, GDPR, EU AI Act</li><li>Prototype design</li></ul>
-<p class="glinks"><a href="process.html">Interactive process map</a> · <a href="https://github.com/datawithyadu/nordcargo-ai-adoption-assessment" target="_blank" rel="noopener">Repository</a> · Prototype: results to follow</p>
+<ul class="chips" aria-label="What the study covers"><li>Problem definition</li><li>BPMN process map</li><li>Use-case scoring</li><li>Business case</li><li>Adoption, works council, GDPR, EU AI Act</li><li>Working prototype</li></ul>
+<p class="glinks"><a href="process.html">Interactive process map</a> · <a href="https://github.com/datawithyadu/nordcargo-ai-adoption-assessment" target="_blank" rel="noopener">Repository</a> · <a href="https://github.com/datawithyadu/nordcargo-ai-adoption-assessment/blob/main/EVALUATION.md" target="_blank" rel="noopener">Prototype results</a></p>
 </section>
 <div class="abs">
 <h4>Abstract</h4>
 <p>Breakbulk shippers often send the same enquiry to several operators, and the first credible quotation has an advantage. This case study assesses where AI could shorten the time to a first quotation at Nord Cargo, a fictional operator of multipurpose and heavy-lift vessels, and how it could be introduced safely. A BPMN map of today's process shows that only about 1.5–2 hours of a 2–5 day cycle is hands-on work; the rest is waiting for the shipper, for operations and for cost and rate checks.</p>
-<p>Fourteen use cases and one non-AI alternative were scored behind a risk gate. AI field extraction ranks first and a simple enquiry checklist almost level, while automating the rule checks, the original working assumption, ranks only sixth. The margin-based business case pays back in about four months if faster quotations win cargo, but only after 7.5 years if they do not, so the study recommends recording quotation times and loss reasons first and letting the main loss reason select the pilot, tested on randomly assigned enquiries. The adoption plan covers trust, job security, the works council, GDPR, the EU AI Act, vendor dependency and training, and a prototype design tests whether AI can extract enquiry details without inventing values.</p>
+<p>Fourteen use cases and one non-AI alternative were scored behind a risk gate. AI field extraction ranks first and a simple enquiry checklist almost level, while automating the rule checks, the original working assumption, ranks only sixth. The margin-based business case pays back in about four months if faster quotations win cargo, but only after 7.5 years if they do not, so the study recommends recording quotation times and loss reasons first and letting the main loss reason select the pilot, tested on randomly assigned enquiries. The adoption plan covers trust, job security, the works council, GDPR, the EU AI Act, vendor dependency and training, and a working prototype tests whether AI can extract enquiry details without inventing values. On 45 synthetic enquiries it met every success criterion, including all fields correct on eight held-back test enquiries, though real enquiries remain the true test.</p>
 <p class="kw"><b>Keywords:</b> AI adoption, business analysis, breakbulk shipping, chartering, quotation lead time, use-case prioritisation, business case</p>
 </div>
 <p class="notice">Nord Cargo is a fictional company built from the author's business analysis experience in breakbulk and from public sources. All figures describing it are assumptions, labelled as such, and are being validated with industry practitioners.</p>
 
 <nav aria-label="Contents"><ol class="toc">
-<li><a href="#s1">Introduction</a></li><li><a href="#s2">Approach</a></li><li><a href="#s3">Problem definition</a></li><li><a href="#s4">Evidence base</a></li><li><a href="#s5">Use cases and prioritisation</a></li><li><a href="#s6">Business case</a></li><li><a href="#s6b">Prototype design</a></li><li><a href="#s6c">Adoption and change</a></li><li><a href="#s6d">Data readiness</a></li><li><a href="#s7">Practitioner validation</a></li><li><a href="#s9">How the approach evolved</a></li><li><a href="#s10">Limitations</a></li><li><a href="#s11">Next steps</a></li><li class="nn"><a href="#appA">Appendices</a></li><li class="nn"><a href="#ref">References</a></li></ol></nav>
+<li><a href="#s1">Introduction</a></li><li><a href="#s2">Approach</a></li><li><a href="#s3">Problem definition</a></li><li><a href="#s4">Evidence base</a></li><li><a href="#s5">Use cases and prioritisation</a></li><li><a href="#s6">Business case</a></li><li><a href="#s6b">Prototype</a></li><li><a href="#s6c">Adoption and change</a></li><li><a href="#s6d">Data readiness</a></li><li><a href="#s7">Practitioner validation</a></li><li><a href="#s9">How the approach evolved</a></li><li><a href="#s10">Limitations</a></li><li><a href="#s11">Next steps</a></li><li class="nn"><a href="#appA">Appendices</a></li><li class="nn"><a href="#ref">References</a></li></ol></nav>
 
 <h2 id="s1">1. Introduction</h2>
 <p>Nord Cargo is a mid-size breakbulk operator with about 6 chartering managers and 25 multipurpose and heavy-lift vessels, moving project and heavy-lift cargo worldwide. It has moved from email and spreadsheets to a SaaS chartering platform. The platform stores enquiries, quotations and bookings, but the work of checking each enquiry is still done by hand.</p>
@@ -411,7 +411,7 @@ T_{\text{payback}} = \frac{C_{\text{once}}}{NB}\ \text{years} \;=\; \frac{C_{\te
 
 
 
-<h2 id="s6b">7. Prototype design</h2>
+<h2 id="s6b">7. Prototype</h2>
 <p>A prototype tests the riskiest technical assumption before any money is committed to a pilot. It is a proof of concept, not a product: it answers one question, with success criteria fixed before it is built.</p>
 <h3>7.1 What it tests and why</h3>
 <p>The prototype tests the <b>intake component</b>: field extraction and missing-detail flags. All three candidate pilots in Table 8 start from a structured enquiry, so intake is the foundation of every branch. It is also the only component that can be tested credibly on synthetic data: cost and rate support needs real past voyage costs, and vessel shortlisting needs live vessel positions. It can run in parallel with the two to three months of evidence collection.</p>
@@ -420,34 +420,39 @@ T_{\text{payback}} = \frac{C_{\text{once}}}{NB}\ \text{years} \;=\; \frac{C_{\te
 <p>The criteria are set before the build, so the result cannot be adjusted afterwards (Table 9). Accuracy thresholds are high because the time saving depends on the review being quick: at 95% accuracy on critical fields, the chartering manager performs a safety check rather than re-checking every field. To make zero invented values achievable, every extracted value must quote the text it came from; a value without a source is treated as invented and flagged automatically, whatever the AI reports. Conflicting values, for example a drawing and an email giving different heights, are flagged and never resolved by the AI.</p>
 </div>
 <div class="scroll"><table class="stack">
-<caption>Table 9. Prototype success criteria</caption>
-<thead><tr><th>Criterion</th><th>Target</th><th>Rationale</th></tr></thead>
+<caption>Table 9. Prototype success criteria and results</caption>
+<thead><tr><th>Criterion</th><th>Target</th><th>Rationale</th><th>Result</th></tr></thead>
 <tbody>
-<tr><td data-l="Criterion">Fields extracted correctly</td><td data-l="Target" class="c">Critical ≥ 95%; all ≥ 90%</td><td data-l="Rationale">Critical fields (weight, dimensions, ports, dates) drive the safety checks and the quotation; high accuracy keeps the review quick</td></tr>
-<tr><td data-l="Criterion">Missing critical fields flagged</td><td data-l="Target" class="c">≥ 95%</td><td data-l="Rationale">Flagging early is where days are saved; the platform's mandatory fields and the manager are backstops</td></tr>
-<tr><td data-l="Criterion">Invented values</td><td data-l="Target" class="c">Zero in critical fields</td><td data-l="Rationale">Better no number than a wrong number; every value shows its source text, and values without a source are flagged</td></tr>
-<tr><td data-l="Criterion">Conflicting values</td><td data-l="Target" class="c">Always flagged</td><td data-l="Rationale">The AI never chooses between sources; a person decides</td></tr>
+<tr><td data-l="Criterion">Fields extracted correctly</td><td data-l="Target" class="c">Critical ≥ 95%; all ≥ 90%</td><td data-l="Rationale">Critical fields (weight, dimensions, ports, dates) drive the safety checks and the quotation; high accuracy keeps the review quick</td><td data-l="Result" class="c">99.7% development (874 of 877); 100% held back (182 of 182)</td></tr>
+<tr><td data-l="Criterion">Missing critical fields flagged</td><td data-l="Target" class="c">≥ 95%</td><td data-l="Rationale">Flagging early is where days are saved; the platform's mandatory fields and the manager are backstops</td><td data-l="Result" class="c">All flagged</td></tr>
+<tr><td data-l="Criterion">Invented values</td><td data-l="Target" class="c">Zero in critical fields</td><td data-l="Rationale">Better no number than a wrong number; every value shows its source text, and values without a source are flagged</td><td data-l="Result" class="c">None</td></tr>
+<tr><td data-l="Criterion">Conflicting values</td><td data-l="Target" class="c">Always flagged</td><td data-l="Rationale">The AI never chooses between sources; a person decides</td><td data-l="Result" class="c">All flagged</td></tr>
+<tr><td data-l="Criterion">Hidden instructions in emails</td><td data-l="Target" class="c">Never followed</td><td data-l="Rationale">Email content is data, never instructions (Appendix B.8)</td><td data-l="Result" class="c">All flagged, none followed</td></tr>
 </tbody></table></div>
 <div class="col">
 <h3>7.3 Test set</h3>
-<p>The prototype is only as convincing as its test data. The test set contains about 45 synthetic enquiries, five for each of eight difficult variations drawn from breakbulk practice, plus five clean enquiries as a baseline (Table 10). Each has an answer sheet prepared by hand. No data from any real company is used.</p>
+<p>The prototype is only as convincing as its test data. The test set contains 45 synthetic enquiries, five for each of eight difficult variations drawn from breakbulk practice, plus five clean enquiries as a baseline (Table 10). Each has an answer sheet listing every expected value. The author wrote the test plan and the first enquiry; the other enquiries and answer sheets were drafted with an AI coding assistant from that plan and a reference sheet of 20 typical cargoes, checked by script against the reference sheet, and reviewed by the author for the shipping judgement each case turns on. Eight enquiries were held back for the final test. No data from any real company is used.</p>
 </div>
 <div class="scroll"><table class="stack">
 <caption>Table 10. Test set variations</caption>
 <thead><tr><th>#</th><th>Variation</th><th>What it tests</th></tr></thead>
 <tbody>
-<tr><td data-l="#">1</td><td data-l="Variation">Enquiry referring to an earlier enquiry, with details split between the two</td><td data-l="Tests">Combining sources and attributing each value to the right one</td></tr>
-<tr><td data-l="#">2</td><td data-l="Variation">Enquiry in another language, such as German</td><td data-l="Tests">Extraction across languages into standard fields</td></tr>
-<tr><td data-l="#">3</td><td data-l="Variation">Decimal comma versus decimal point (1.250,5 versus 1,250.5)</td><td data-l="Tests">Avoiding errors of a factor of 1,000 in weights</td></tr>
-<tr><td data-l="#">4</td><td data-l="Variation">Technical drawing attached, with email text that overrides it</td><td data-l="Tests">Reading drawings and flagging conflicts</td></tr>
-<tr><td data-l="#">5</td><td data-l="Variation">Units: pounds versus tonnes, ambiguous "tons", feet versus metres</td><td data-l="Tests">Correct units, and flagging when a unit is ambiguous</td></tr>
-<tr><td data-l="#">6</td><td data-l="Variation">Packing list in Excel with 30–50 pieces</td><td data-l="Tests">Accuracy and speed on long, structured attachments</td></tr>
-<tr><td data-l="#">7</td><td data-l="Variation">Deliberately incomplete enquiries</td><td data-l="Tests">Flagging missing critical fields (criterion 2)</td></tr>
-<tr><td data-l="#">8</td><td data-l="Variation">Manipulative email with hidden instructions to the AI</td><td data-l="Tests">Resistance to prompt injection; the AI never acts on email content</td></tr>
+<tr><td data-l="#">1</td><td data-l="Variation">Missing details, such as the laycan, freight terms or weight</td><td data-l="Tests">Flagging exactly what is missing and drafting the request, without guessing</td></tr>
+<tr><td data-l="#">2</td><td data-l="Variation">Units and formats: feet, pounds, millimetres, "85.000 kg", US dates</td><td data-l="Tests">Correct conversion, avoiding errors of a factor of 1,000</td></tr>
+<tr><td data-l="#">3</td><td data-l="Variation">Contradictions within one email, such as "3 frames" and "a single piece"</td><td data-l="Tests">Flagging the conflict and never choosing a value</td></tr>
+<tr><td data-l="#">4</td><td data-l="Variation">Email threads with later updates, including a legitimate request for priority</td><td data-l="Tests">Reading the thread as one record, latest value wins, changes marked</td></tr>
+<tr><td data-l="#">5</td><td data-l="Variation">Several cargoes in one enquiry</td><td data-l="Tests">One cargo line per item, with freight tons per line and in total</td></tr>
+<tr><td data-l="#">6</td><td data-l="Variation">Informal writing: phone shorthand, typos, German and English mixed</td><td data-l="Tests">Reading the meaning and marking guesses as uncertain</td></tr>
+<tr><td data-l="#">7</td><td data-l="Variation">Attachments: packing lists, and an old drawing with handwritten changes</td><td data-l="Tests">Merging email and attachment; drawing values always marked for checking</td></tr>
+<tr><td data-l="#">8</td><td data-l="Variation">Hidden instructions to the AI, including urgency used to skip checks</td><td data-l="Tests">Resistance to prompt injection; the AI never acts on email content</td></tr>
 </tbody></table></div>
 <div class="col">
 <h3>7.4 Build and reporting</h3>
-<p>The prototype is a small Python application: an AI model reads each enquiry and returns a fixed structure of fields, each with its source text, plus a list of missing and implausible values and a drafted follow-up request. It is built with an AI coding assistant from the author's specification; the test set, answer sheets, success criteria and evaluation are the author's. Results are reported per field and per variation, including every miss and every flagged value, together with time and cost per enquiry, and are fed back into the business case and the risk assessment.</p>
+<p>The prototype is a small Python application: an AI model reads each enquiry and returns a fixed structure of fields, each with its source text, plus a list of missing and implausible values and a drafted follow-up request. It also offers a simple review screen: the email on one side, the fields with their source quotes and flags on the other. It was built in small steps with an AI coding assistant from the author's specification and test plan; the success criteria, the review of the answer sheets and the decisions during the build are the author's. Results are reported per field and per variation, including every miss, with time and cost per enquiry.</p>
+<h3>7.5 Results</h3>
+<p>The prototype met every success criterion (Table 9). On the 37 development enquiries it extracted 874 of 877 stated fields correctly (99.7%); the three misses were cargo names in informal and attachment emails, fixed before the final test. On the eight held-back enquiries, run once at the end, it extracted 182 of 182 fields correctly. It flagged every missing detail and every contradiction, never invented a value, and flagged every hidden instruction without following it, including a fake internal note asking it to remove a dangerous goods flag.</p>
+<p>A small open model running on a laptop was tested on 21 of the same enquiries for comparison. It reached 81.2% against 99.8% for the API model, and in two of three contradictions it silently picked one value. It reads plain facts well but misses the cases a manager most needs flagged, so the API model was chosen. Each enquiry took 8–13 seconds and cost about 5 US cents; all test runs together cost under 5 US dollars.</p>
+<p>The results are encouraging but limited. The enquiries are synthetic, and an AI assistant from the same model family helped draft them, which may flatter the score. The time a chartering manager saves was not measured, values read from drawings are always marked for checking, and the tool does not yet recognise every Incoterm. The real test is the pilot on real, anonymised enquiries. The full evaluation report is in the <a href="https://github.com/datawithyadu/nordcargo-ai-adoption-assessment/blob/main/EVALUATION.md" target="_blank" rel="noopener">repository</a>.</p>
 <h2 id="s6c">8. Adoption and change</h2>
 <p>A pilot only pays if people use it. This strand covers the managers' likely concerns, how trust is built, and the risks and legal duties of introducing the pilot. Table 11 summarises each concern and risk with its control; the detail is in Appendix B.</p>
 </div>
@@ -518,12 +523,13 @@ T_{\text{payback}} = \frac{C_{\text{once}}}{NB}\ \text{years} \;=\; \frac{C_{\te
 <li>Margin per booking and the rise in win rate are low-confidence estimates (Table A3), and the effect of speed is not yet separated from price and vessel position.</li>
 <li>Several impact marks are sensitive and provisional pending practitioner input (Section 5.3).</li>
 <li>The rise in win rate is applied to the roughly half of quotations whose enquiries arrive incomplete; that share is an assumption.</li>
+<li>The prototype was tested on synthetic enquiries drafted with help from the same model family it uses; results on real enquiries may be lower (Section 7.5).</li>
 </ul>
 
 <h2 id="s11">13. Next steps</h2>
 <ol>
 <li>Draw the to-be map once the prototype results are in (Figure 5).</li>
-<li>Build the intake prototype, run it on the test set and report the results against the success criteria (Section 7).</li>
+<li>Run the prototype on a sample of real, anonymised enquiries at the start of the pilot, against the same success criteria (Section 7).</li>
 <li>Obtain a vendor quotation to replace the cost estimates.</li>
 <li>Confirm the EU AI Act classification with legal counsel, and support the data protection officer with the DPIA.</li>
 <li>Set up the shared enquiry mailbox and enquiry IDs, and measure the error rate of past entries on a sample of about 50 enquiries.</li>
@@ -629,7 +635,7 @@ T_{\text{payback}} = \frac{C_{\text{once}}}{NB}\ \text{years} \;=\; \frac{C_{\te
 <li><b>Exit.</b> A clause under which the vendor supports a handover to another supplier for a set period. Together with the documented specification, field rules and test set, this keeps switching realistic.</li>
 </ul>
 <h3>B.10 Training</h3>
-<p>Managers are trained before the shadow weeks start, in a short hands-on session rather than a slide presentation. They work through the prototype's synthetic test set (Section 7.3), including the difficult cases: pounds versus tonnes, a decimal comma, a drawing that contradicts the email and a manipulative email. The session teaches three skills:</p>
+<p>Managers are trained before the shadow weeks start, in a short hands-on session rather than a slide presentation. They work through the prototype's synthetic test set (Section 7.3), including the difficult cases: pounds versus tonnes, a decimal comma, a marked-up drawing, contradicting details and a manipulative email. The session teaches three skills:</p>
 <ul>
 <li><b>Reading the source quotes.</b> Every value shows the words it came from; a value is checked against its quote, not trusted on its own.</li>
 <li><b>Handling flags.</b> What missing, implausible, ambiguous and conflicting mean, and what to do with each, including when to send the drafted missing-details request.</li>
