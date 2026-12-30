@@ -168,7 +168,7 @@
   }
   .hero .shell { position: relative; }
   /* Low-poly scenes beside the portrait, telling one story: buried in manual
-     work, finding the step where AI fits, a person checking the assistant, the
+     work, finding the step where AI fits, checking what the AI produces, the
      team using it. A script breaks each scene into its triangles and rebuilds
      them as the next. Without it, or with reduced motion, one scene stays. */
   .hero-art {
@@ -919,7 +919,7 @@
 
   <section class="hero">
     <div class="hero-art" aria-hidden="true">
-      <img src="art/human-and-ai.svg" alt="">
+      <img src="art/where-ai-fits.svg" alt="">
       <canvas></canvas>
     </div>
     <div class="shell">
@@ -1452,7 +1452,7 @@
       wake();
     }
 
-    fetch('art/ai-adoption.json').then(function (r) { return r.json(); }).then(function (data) {
+    fetch('art/adoption-story.json').then(function (r) { return r.json(); }).then(function (data) {
       scenes = data.scenes; count = scenes[0].c.length;
       scenes.forEach(function (s) {
         s.m = [];
