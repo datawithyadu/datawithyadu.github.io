@@ -688,15 +688,74 @@
 
   /* Content is visible by default; only a page that has confirmed JS is
      running hides it for the reveal. No JS, or a script error, still reads. */
-  .js .reveal {
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  .js .reveal, .js .reveal > div, .js .reveal .step, .js .reveal .cap, .js .reveal .more-item, .js .reveal .channel {
+    transition: opacity 0.8s cubic-bezier(0.16, 0.8, 0.3, 1), transform 0.8s cubic-bezier(0.16, 0.8, 0.3, 1);
+    transition-delay: var(--d, 0s);
   }
-  .js .reveal.in { opacity: 1; transform: none; }
+  .js .reveal:not(.in) { opacity: 0; transform: translateY(44px); }
+  /* Rows: the title comes in from the left, the detail from the right */
+  .js .project.reveal:not(.in), .js .about.reveal:not(.in), .js .contact-grid.reveal:not(.in),
+  .js .more.reveal:not(.in) { transform: none; opacity: 1; }
+  .js .project.reveal:not(.in) > div, .js .about.reveal:not(.in) > div { opacity: 0; transform: translateX(-56px); }
+  .js .project.reveal:not(.in) > div + div, .js .about.reveal:not(.in) > div + div { transform: translateX(56px); }
+  .js .project.reveal > div + div, .js .about.reveal > div + div { --d: 0.12s; }
+  .js .contact-grid.reveal:not(.in) > * { opacity: 0; transform: translateY(44px); }
+  .js .contact-grid.reveal > * { transition: opacity 0.8s, transform 0.8s cubic-bezier(0.16, 0.8, 0.3, 1); }
+  /* Lists: items follow one another */
+  .js .more.reveal:not(.in) .more-item { opacity: 0; transform: translateY(36px); }
+  .js .reveal .cap { transition-property: opacity; }
+  .js .reveal:not(.in) .cap > * { opacity: 0; }
+  .js .reveal .cap > * { transition: opacity 0.7s var(--d, 0s); }
+  .more-item:nth-child(2), .cap:nth-child(2) { --d: 0.08s; }
+  .more-item:nth-child(3), .cap:nth-child(3) { --d: 0.16s; }
+  .more-item:nth-child(4), .cap:nth-child(4) { --d: 0.24s; }
+  .more-item:nth-child(5), .cap:nth-child(5) { --d: 0.32s; }
+  .more-item:nth-child(6), .cap:nth-child(6) { --d: 0.4s; }
+  .more-item:nth-child(7) { --d: 0.48s; }
+  .more-item:nth-child(8) { --d: 0.56s; }
+  /* The short line beside each section title draws itself */
+  .js .sec-head .eyebrow::before { transform-origin: left; transition: transform 0.9s 0.25s cubic-bezier(0.16, 0.8, 0.3, 1); }
+  .js .sec-head:not(.in) .eyebrow::before { transform: scaleX(0); }
+
+  /* First screen: comes in once, on load */
+  @keyframes rise { from { opacity: 0; transform: translateY(32px); } }
+  @keyframes appear { from { opacity: 0; } }
+  .js .hero-top > div > * { animation: rise 0.9s cubic-bezier(0.16, 0.8, 0.3, 1) backwards; }
+  .js .hero-top > div > :nth-child(2) { animation-delay: 0.08s; }
+  .js .hero-top > div > :nth-child(3) { animation-delay: 0.18s; }
+  .js .hero-top > div > :nth-child(4) { animation-delay: 0.28s; }
+  .js .hero-top > div > :nth-child(5) { animation-delay: 0.38s; }
+  .js .hero-photo { animation: appear 1.2s 0.2s ease-out backwards; }
+
+  /* Reading progress under the menu, and a slower-moving portrait */
+  .nav::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .nav-links a[aria-current] { color: var(--accent); border-bottom-color: var(--accent-dim); }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes progress { to { transform: scaleX(1); } }
+      .nav::after { animation: progress linear both; animation-timeline: scroll(root); }
+      @media (min-width: 821px) {
+        @keyframes drift { to { translate: 0 70px; } }
+        .js .hero-photo {
+          animation: appear 1.2s 0.2s ease-out backwards, drift linear both;
+          animation-timeline: auto, scroll(root);
+          animation-range: normal, 0 700px;
+        }
+      }
+    }
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    .js .reveal { opacity: 1; transform: none; transition: none; }
     * { animation: none !important; transition-duration: 0.01ms !important; }
   }
 
@@ -707,6 +766,8 @@
       width: 190px;
       margin: -2rem 0 -1.25rem;
     }
+    .js .project.reveal:not(.in) > div, .js .project.reveal:not(.in) > div + div,
+    .js .about.reveal:not(.in) > div, .js .about.reveal:not(.in) > div + div { transform: translateY(36px); }
     .project { grid-template-columns: 1fr; gap: 1.1rem; }
     .about { grid-template-columns: 1fr; }
     .contact-grid { grid-template-columns: 1fr; }
@@ -1135,18 +1196,34 @@
       return;
     }
 
+    var alive = false;
     var io = new IntersectionObserver(function (entries) {
+      alive = true;
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add('in');
           io.unobserve(entry.target);
         }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
     items.forEach(function (el) { io.observe(el); });
 
-    /* Failsafe: nothing on this page is allowed to stay invisible. */
-    setTimeout(showAll, 2500);
+    /* Failsafe: if the observer never reports, or the page is printed, show everything. */
+    setTimeout(function () { if (!alive) showAll(); }, 2500);
+    window.addEventListener('beforeprint', showAll);
+
+    /* Mark the section being read in the menu. */
+    var links = document.querySelectorAll('.nav-links a');
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        links.forEach(function (a) {
+          if (a.getAttribute('href') !== '#' + entry.target.id) return;
+          if (entry.isIntersecting) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    document.querySelectorAll('main > section[id]').forEach(function (el) { spy.observe(el); });
   })();
 </script>
 
