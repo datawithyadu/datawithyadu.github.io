@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="Business analyst in Berlin specialising in AI adoption. Finds where AI fits a business problem, builds the business case and plans the rollout.">
 <meta name="twitter:image" content="https://datawithyadu.github.io/og-image.png?v=2">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a1626'/%3E%3Ctext x='50' y='68' font-family='Helvetica,Arial,sans-serif' font-size='54' font-weight='700' fill='%234fd8e4' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230b6e7d'/%3E%3Ctext x='50' y='68' font-family='Helvetica,Arial,sans-serif' font-size='54' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,19 +32,19 @@
 
 <style>
   :root {
-    /* Committed single-theme dark identity: deep navy ground, cyan signal */
-    --ink:        #06101d;
-    --ground:     #0a1626;
-    --surface:    #0f1e33;
-    --surface-2:  #142744;
-    --line:       #1d3350;
-    --line-soft:  #16283f;
-    --text:       #e6eefa;
-    --text-dim:   #93a8c4;
-    --text-faint: #7f93b4;
-    --accent:     #4fd8e4;
-    --accent-dim: #1f8fa0;
-    --accent-glow: rgba(79, 216, 228, 0.14);
+    /* Single light theme: cool white ground, navy text, deep teal signal */
+    --ink:        #ffffff;
+    --ground:     #f8fafc;
+    --surface:    #eef4f7;
+    --surface-2:  #e3ecf1;
+    --line:       #c3d0dc;
+    --line-soft:  #dbe4ec;
+    --text:       #0f1e33;
+    --text-dim:   #41536b;
+    --text-faint: #5a6c84;
+    --accent:     #0b6e7d;
+    --accent-dim: #5fa9b5;
+    --accent-glow: rgba(31, 143, 160, 0.13);
 
     --measure: 64ch;
     --shell: 1080px;
@@ -54,7 +54,7 @@
     --f-body: "Newsreader", Georgia, "Times New Roman", serif;
     --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   * { box-sizing: border-box; }
@@ -110,7 +110,7 @@
     position: sticky;
     top: 0;
     z-index: 20;
-    background: rgba(10, 22, 38, 0.9);
+    background: rgba(248, 250, 252, 0.92);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line-soft);
@@ -167,6 +167,17 @@
     pointer-events: none;
   }
   .hero .shell { position: relative; }
+  .hero-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(240px, 31vw, 370px);
+    gap: clamp(1rem, 2.5vw, 2rem);
+    align-items: center;
+  }
+  .hero-photo {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
 
   .eyebrow {
     font-family: var(--f-mono);
@@ -228,7 +239,7 @@
     color: var(--ink);
     font-weight: 500;
   }
-  .btn-primary:hover { background: #6ee6f0; border-color: #6ee6f0; transform: translateY(-2px); }
+  .btn-primary:hover { background: #085563; border-color: #085563; transform: translateY(-2px); }
   .btn-ghost { color: var(--text-dim); }
   .btn-ghost:hover { color: var(--accent); border-color: var(--accent-dim); transform: translateY(-2px); }
 
@@ -625,6 +636,12 @@
   }
 
   @media (max-width: 820px) {
+    .hero-top { grid-template-columns: 1fr; }
+    .hero-photo {
+      order: -1;
+      width: 190px;
+      margin: -2rem 0 -1.25rem;
+    }
     .project { grid-template-columns: 1fr; gap: 1.1rem; }
     .about { grid-template-columns: 1fr; }
     .contact-grid { grid-template-columns: 1fr; }
@@ -667,6 +684,8 @@
 
   <section class="hero">
     <div class="shell">
+      <div class="hero-top">
+      <div>
       <p class="eyebrow">Business Analyst &middot; AI Adoption</p>
       <h1>Yadukrishnan<br>Mancherithody<span class="quiet">.</span></h1>
       <p class="hero-role">I work out where AI fits a business problem, and where a simpler fix will do.</p>
@@ -679,6 +698,9 @@
       <div class="hero-actions">
         <a class="btn btn-primary" href="/nordcargo/">Read the AI case study</a>
         <a class="btn btn-ghost" href="#experience">See my experience</a>
+      </div>
+      </div>
+      <img class="hero-photo" src="profile.webp" width="800" height="1035" alt="Portrait of Yadukrishnan Mancherithody">
       </div>
 
       <dl class="facts">
