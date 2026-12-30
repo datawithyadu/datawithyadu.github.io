@@ -619,6 +619,55 @@
     .method li > p { grid-column: 2; }
   }
 
+  /* ---------- moving strip: places studied and worked ---------- */
+
+  section.strip { padding-block: 1.9rem 2.1rem; background: var(--surface); overflow: hidden; }
+  .strip-title {
+    font-family: var(--f-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    text-align: center;
+    margin: 0 0 1.3rem;
+  }
+  .strip-view {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
+  .strip-track { display: flex; width: max-content; min-width: 200%; animation: strip 36s linear infinite; }
+  .strip-view:hover .strip-track { animation-play-state: paused; }
+  .strip-track ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+  }
+  .strip-track li {
+    flex: none;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    padding-inline: clamp(1.5rem, 3vw, 2.75rem);
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    color: var(--text-dim);
+  }
+  .strip-track img { height: 100%; width: auto; max-width: 200px; object-fit: contain; }
+  @keyframes strip { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .strip-track { width: auto; min-width: 0; }
+    .strip-track ul { flex-wrap: wrap; justify-content: center; }
+    .strip-track ul[aria-hidden] { display: none; }
+  }
+
   /* ---------- motion ---------- */
 
   /* Content is visible by default; only a page that has confirmed JS is
@@ -721,6 +770,28 @@
           <dd>Business Analyst, AI Adoption, Product, Project and Scrum Master roles</dd>
         </div>
       </dl>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Where I have studied and worked">
+    <p class="strip-title">Where I have studied and worked</p>
+    <div class="strip-view">
+      <div class="strip-track">
+        <ul>
+          <li>Farook College</li>
+          <li>Christ University</li>
+          <li>University of Europe for Applied Sciences</li>
+          <li>Rawdata Technologies</li>
+          <li>Admaren Tech</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>Farook College</li>
+          <li>Christ University</li>
+          <li>University of Europe for Applied Sciences</li>
+          <li>Rawdata Technologies</li>
+          <li>Admaren Tech</li>
+        </ul>
+      </div>
     </div>
   </section>
 
