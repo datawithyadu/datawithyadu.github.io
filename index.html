@@ -1452,7 +1452,7 @@
       wake();
     }
 
-    fetch('art/scenes.json').then(function (r) { return r.json(); }).then(function (data) {
+    fetch('art/ai-adoption.json').then(function (r) { return r.json(); }).then(function (data) {
       scenes = data.scenes; count = scenes[0].c.length;
       scenes.forEach(function (s) {
         s.m = [];
