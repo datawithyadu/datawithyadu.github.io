@@ -167,69 +167,12 @@
     pointer-events: none;
   }
   .hero .shell { position: relative; }
-  /* Low-poly pictures beside the portrait, one for each stage of AI adoption,
-     from discovery to measuring results. A script breaks each one into its
-     triangles and rebuilds them as the next. Without it, or with reduced
-     motion, the first picture stays. */
-  .hero-art {
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 36%;
-    height: min(100%, 740px);
-    opacity: 0.8;
-    pointer-events: none;
-    -webkit-mask-image: linear-gradient(to right, transparent 8%, rgba(0, 0, 0, 0.3) 32%, #000 52%), linear-gradient(to bottom, transparent, #000 6%, #000 92%, transparent);
-    mask-image: linear-gradient(to right, transparent 8%, rgba(0, 0, 0, 0.3) 32%, #000 52%), linear-gradient(to bottom, transparent, #000 6%, #000 92%, transparent);
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
-  }
-  .hero-art img, .hero-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .hero-stage {
-    position: absolute;
-    z-index: 1;
-    top: 0;
-    left: 0;
-    margin: 0;
-    display: none;
-    align-items: baseline;
-    gap: 0.6em;
-    white-space: nowrap;
-    font-family: var(--f-mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
-    color: var(--text-dim);
-    transition: opacity 0.5s;
-  }
-  .hero-stage b { font-weight: 500; color: var(--accent); }
-  .hero-stage.on { display: flex; }
-  .hero-stage.off { opacity: 0; }
-  .hero-art img { left: auto; width: min(38%, 460px); object-fit: contain; }
-  .hero-art canvas { display: none; }
-  .hero-art.live canvas { display: block; }
-  .hero-art.live img { display: none; }
   .hero-top {
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(240px, 31vw, 370px);
     gap: clamp(1rem, 2.5vw, 2rem);
     align-items: center;
   }
-  /* Laptops: a slightly smaller portrait leaves room for the scenes beside it */
-  @media (min-width: 821px) and (max-width: 1700px) {
-    .hero-top { grid-template-columns: minmax(0, 590px) 262px; gap: 1rem; }
-    .hero-top .portrait::before { inset: -18% -20% -16%; background: radial-gradient(closest-side, var(--ground) 62%, rgba(248, 250, 252, 0.85) 74%, rgba(248, 250, 252, 0.4) 88%, rgba(248, 250, 252, 0) 100%); }
-  }
-  @media (min-width: 821px) and (max-width: 1120px) { .hero-art, .hero .hero-stage { display: none; } }
-  /* A clearing in the artwork, so the portrait sits on the plain page colour */
-  .portrait { position: relative; }
-  .portrait::before {
-    content: "";
-    position: absolute;
-    inset: -26% -42% -24%;
-    background: radial-gradient(closest-side, var(--ground) 48%, rgba(248, 250, 252, 0.94) 57%, rgba(248, 250, 252, 0.76) 67%, rgba(248, 250, 252, 0.48) 78%, rgba(248, 250, 252, 0.2) 89%, rgba(248, 250, 252, 0) 100%);
-    pointer-events: none;
-  }
-  .hero-top > div:first-child { position: relative; z-index: 1; }
   .hero-photo {
     position: relative;
     width: 100%;
@@ -794,7 +737,6 @@
   .js .hero-top > div:first-child > :nth-child(4) { animation-delay: 0.28s; }
   .js .hero-top > div:first-child > :nth-child(5) { animation-delay: 0.38s; }
   .js .portrait { animation: appear 1.2s 0.2s ease-out backwards; }
-  .js .hero-art { animation: appear 1.8s 0.5s ease-out backwards; }
 
   .js .facts { animation: rise 0.9s 0.45s cubic-bezier(0.16, 0.8, 0.3, 1) backwards; }
 
@@ -829,7 +771,7 @@
     text-transform: uppercase;
     color: var(--text-faint);
   }
-  .intro-on .hero-top > div:first-child > *, .intro-on .portrait, .intro-on .hero-art, .intro-on .facts { animation-play-state: paused !important; }
+  .intro-on .hero-top > div:first-child > *, .intro-on .portrait, .intro-on .facts { animation-play-state: paused !important; }
   .js .hero-top > div:first-child > h1 { animation: none; }
   .js:not(.had-intro):not(.intro-on) .hero-top > div:first-child > h1 { animation: rise 0.9s 0.08s cubic-bezier(0.16, 0.8, 0.3, 1) backwards; }
   .intro-on .hero h1 { visibility: hidden; }
@@ -868,13 +810,6 @@
 
   @media (max-width: 820px) {
     .hero-top { grid-template-columns: 1fr; }
-    .hero-art {
-      left: 12%;
-      height: 430px;
-      opacity: 0.8;
-      -webkit-mask-image: linear-gradient(to right, transparent, #000 38%), linear-gradient(to bottom, transparent, #000 6%, #000 80%, transparent 92%);
-      mask-image: linear-gradient(to right, transparent, #000 38%), linear-gradient(to bottom, transparent, #000 6%, #000 80%, transparent 92%);
-    }
     .portrait {
       order: -1;
       width: 190px;
@@ -937,11 +872,6 @@
 <main id="top">
 
   <section class="hero">
-    <div class="hero-art" aria-hidden="true">
-      <img src="art/discover.svg" alt="">
-      <canvas></canvas>
-    </div>
-    <p class="hero-stage" aria-hidden="true"><b>1</b><span>Discover and assess</span></p>
     <div class="shell">
       <div class="hero-top">
       <div>
@@ -1382,126 +1312,6 @@
   </div>
 
 </main>
-
-<script>
-  /* Low-poly pictures: every one is made of the same number of triangles, so
-     one can come apart and its pieces can settle into the next. */
-  (function () {
-    var root = document.documentElement, art = document.querySelector('.hero-art');
-    var canvas = art.querySelector('canvas'), ctx = canvas.getContext && canvas.getContext('2d');
-    if (!ctx || !window.fetch || !window.Promise || !('IntersectionObserver' in window) ||
-        matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var HOLD = 3600, CHANGE = 2600;
-    var label = document.querySelector('.hero-stage');
-    var scenes, count, seed, from = 0, to = 0, clock = 0, last = 0, moving = true, visible = true, running = false;
-    var W = 0, H = 0, scale = 1, ox = 0, oy = 0, dpr = 1;
-
-    function fit() {
-      W = art.clientWidth; H = art.clientHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
-      canvas.width = W * dpr; canvas.height = H * dpr;
-      /* The scenes stand to the right of the portrait, on the same ground line. */
-      var photo = document.querySelector('.portrait'), shell = photo.offsetParent;
-      var edge = shell.offsetLeft + photo.offsetLeft + photo.offsetWidth - art.offsetLeft;
-      var ground = shell.offsetTop + photo.offsetTop + photo.offsetHeight - art.offsetTop;
-      var small = W < 500;
-      ground -= small ? 40 : 22;
-      var left = edge - photo.offsetWidth * (small ? 0.06 : 0.03);
-      scale = Math.max(small ? 0.28 : 0.42, Math.min(0.92, (W - left - 6) / 540, (ground - 14) / 600));
-      ox = Math.min(W - 6 - 1168 * scale, left + (W - left) / 2 - 906 * scale);
-      oy = ground - 668 * scale;
-      var mid = art.offsetLeft + ox + 906 * scale, y = art.offsetTop + ground + (small ? 4 : 14);
-      label.style.fontSize = small ? '0.62rem' : '';
-      label.style.transform = 'translate(' + mid + 'px,' + y + 'px) translateX(-50%)';
-      var over = mid + label.offsetWidth / 2 - (art.offsetLeft + W - 8);
-      if (over > 0) label.style.transform = 'translate(' + (mid - over) + 'px,' + y + 'px) translateX(-50%)';
-    }
-    function name(i) {
-      label.firstChild.textContent = i + 1; label.lastChild.textContent = scenes[i].n;
-      fit(); label.classList.remove('off');
-    }
-    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-
-    function draw(t) {
-      var A = scenes[from], B = scenes[to];
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * ox, dpr * oy);
-      ctx.lineWidth = 0.9; ctx.lineJoin = 'round';
-      for (var i = 0; i < count; i++) {
-        var j = i * 6, s = i * 4, a = A.p, b = B.p;
-        /* Pieces leave one after another and arrive the same way. */
-        var u = Math.max(0, Math.min(1, (t - seed[s] * 0.3) / 0.7)), e = ease(u), apart = Math.sin(Math.PI * u);
-        var ax = A.m[i * 2], ay = A.m[i * 2 + 1], bx = B.m[i * 2], by = B.m[i * 2 + 1];
-        var x = ax + (bx - ax) * e, y = ay + (by - ay) * e;
-        /* Thrown outwards from the middle, each turning on its own. */
-        x += ((ax - 906) * 0.6 + seed[s + 1] * 230) * apart;
-        y += ((ay - 380) * 0.55 + seed[s + 2] * 210 - 40) * apart;
-        var turn = seed[s + 3] * 5 * e, shrink = 1 - 0.35 * apart;
-        if (from === to) turn = seed[s + 3] * 5 * (1 - e);
-        var c = Math.cos(turn) * shrink, d = Math.sin(turn) * shrink;
-        if (u === 0 || u === 1) { c = 1; d = 0; }
-        ctx.beginPath();
-        for (var k = 0; k < 6; k += 2) {
-          var px = (a[j + k] - ax) * (1 - e) + (b[j + k] - bx) * e;
-          var py = (a[j + k + 1] - ay) * (1 - e) + (b[j + k + 1] - by) * e;
-          ctx[k ? 'lineTo' : 'moveTo'](x + px * c - py * d, y + px * d + py * c);
-        }
-        ctx.closePath();
-        var p = A.c[i], q = B.c[i];
-        ctx.fillStyle = ctx.strokeStyle = 'rgb(' +
-          Math.round((p >> 16) + ((q >> 16) - (p >> 16)) * e) + ',' +
-          Math.round((p >> 8 & 255) + ((q >> 8 & 255) - (p >> 8 & 255)) * e) + ',' +
-          Math.round((p & 255) + ((q & 255) - (p & 255)) * e) + ')';
-        ctx.fill(); ctx.stroke();
-      }
-    }
-
-    function tick(now) {
-      if (!visible || document.hidden) { running = false; return; }
-      clock += Math.min(50, now - last); last = now;
-      if (moving) {
-        draw(Math.min(1, clock / CHANGE));
-        if (clock >= CHANGE * 0.72 && label.classList.contains('off')) { name(to); draw(Math.min(1, clock / CHANGE)); }
-        if (clock >= CHANGE) { moving = false; from = to; clock = 0; }
-      } else if (clock >= HOLD) {
-        moving = true; clock = 0; to = (from + 1) % scenes.length; label.classList.add('off');
-      }
-      requestAnimationFrame(tick);
-    }
-    function wake() {
-      if (running || !visible || document.hidden || !scenes) return;
-      running = true; last = performance.now(); requestAnimationFrame(tick);
-    }
-
-    function begin() {
-      label.classList.add('on', 'off');
-      fit();
-      art.classList.add('live');
-      /* First scene: the pieces are already in the air and come together. */
-      clock = CHANGE * 0.5; draw(0.5);
-      window.addEventListener('resize', function () { fit(); draw(moving ? Math.min(1, clock / CHANGE) : 1); });
-      document.addEventListener('visibilitychange', wake);
-      new IntersectionObserver(function (en) { visible = en[en.length - 1].isIntersecting; wake(); }).observe(art);
-      wake();
-    }
-
-    fetch('art/adoption-stages.json').then(function (r) { return r.json(); }).then(function (data) {
-      scenes = data.scenes; count = scenes[0].c.length;
-      scenes.forEach(function (s) {
-        s.m = [];
-        for (var i = 0; i < count * 6; i += 6) s.m.push((s.p[i] + s.p[i + 2] + s.p[i + 4]) / 3, (s.p[i + 1] + s.p[i + 3] + s.p[i + 5]) / 3);
-      });
-      var n = 7; function rnd() { n = (n * 16807) % 2147483647; return n / 2147483647; }
-      seed = [];
-      for (var i = 0; i < count; i++) seed.push(rnd(), rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1);
-      if (!root.classList.contains('intro-on')) { begin(); return; }
-      var watch = new MutationObserver(function () {
-        if (!root.classList.contains('intro-on')) { watch.disconnect(); begin(); }
-      });
-      watch.observe(root, { attributes: true, attributeFilter: ['class'] });
-    }).catch(function () {});
-  })();
-</script>
 
 <script>
   /* Opening circle */
