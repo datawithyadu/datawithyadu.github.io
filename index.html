@@ -401,6 +401,23 @@
     padding: 0.28rem 0.6rem;
   }
 
+  .sec-head h2.eyebrow { font-family: var(--f-mono); font-weight: 500; font-size: 0.85rem; letter-spacing: 0.2em; margin: 0; }
+  .more-title {
+    font-family: var(--f-mono);
+    font-weight: 500;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin: clamp(2.5rem, 6vw, 3.5rem) 0 1.2rem;
+  }
+  .more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 4vw, 3.5rem); }
+  .more-item { display: block; padding: 1.15rem 0; border-top: 1px solid var(--line-soft); text-decoration: none; }
+  .more-name { display: block; font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--text); transition: color 0.2s; }
+  .more-item:hover .more-name { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+  .more-text { display: block; margin-top: 0.3rem; font-size: 0.95rem; line-height: 1.55; color: var(--text-dim); }
+  @media (max-width: 640px) { .more { grid-template-columns: 1fr; } }
+
   /* ---------- about ---------- */
 
   .about {
@@ -859,8 +876,7 @@
     <div class="shell">
       <div class="sec-head reveal">
         <div>
-          <p class="eyebrow">Projects and case study</p>
-          <h2>Three AI projects, and what they mean for a business</h2>
+          <h2 class="eyebrow">Study projects</h2>
         </div>
       </div>
 
@@ -911,6 +927,34 @@
 
         <article class="project reveal">
           <div>
+            <p class="project-label">Automating everyday tasks</p>
+            <h3>Notion Planner Agent</h3>
+            <p class="project-meta">Portfolio project</p>
+          </div>
+          <div>
+            <p class="project-body">
+              An AI assistant that manages Notion notes and calendar entries from plain English, such as &ldquo;schedule gym at 6pm tomorrow&rdquo;. It works out which tool to use, does it and confirms. For a business, it shows how routine admin can be handed to an agent with a limited, known set of actions.
+            </p>
+            <a class="project-link" href="https://github.com/datawithyadu/Notion_planner-ReAct_Agent" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div>
+            <p class="project-label">Reading policy documents</p>
+            <h3>Climate Policy Analysis with LLMs</h3>
+            <p class="project-meta">University project</p>
+          </div>
+          <div>
+            <p class="project-body">
+              Uses a language model to read the official climate pledges of ten countries and mark which commitments are specific, which are vague and which have deadlines. The same approach suits any business that has to check long policy or contract documents.
+            </p>
+            <a class="project-link" href="https://github.com/datawithyadu/llm-based-ananlysis-of-climate-policy-documents" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div>
             <p class="project-label">Combining photos and reports</p>
             <h3>AI Damage Assessment</h3>
             <p class="project-meta">Master's thesis</p>
@@ -924,6 +968,41 @@
             <a class="project-link" href="https://github.com/datawithyadu/Multimodal-Automotive-Defect-Analysis" target="_blank" rel="noopener">View on GitHub</a>
           </div>
         </article>
+      </div>
+      <h3 class="more-title reveal">More on GitHub</h3>
+      <div class="more reveal">
+        <a class="more-item" href="https://github.com/datawithyadu/customer-churn-prediction" target="_blank" rel="noopener">
+          <span class="more-name">Customer Churn Prediction</span>
+          <span class="more-text">Predicts which bank customers are likely to leave. Age and the number of products held mattered most.</span>
+        </a>
+        <a class="more-item" href="https://github.com/datawithyadu/Dynamic-Pricing-Pipeline-using-Apache-Airflow" target="_blank" rel="noopener">
+          <span class="more-name">Dynamic Pricing Pipeline</span>
+          <span class="more-text">An automated pipeline that cleans order data, trains a pricing model and produces its reports. Two-person project.</span>
+        </a>
+        <a class="more-item" href="https://github.com/datawithyadu/amazon-review-sentiment-NLP" target="_blank" rel="noopener">
+          <span class="more-name">Amazon Review Sentiment</span>
+          <span class="more-text">Sorts product reviews by sentiment with 91% accuracy, a quick way to read customer feedback at scale.</span>
+        </a>
+        <a class="more-item" href="https://github.com/datawithyadu/modis-wildfire-risk-prediction-ml" target="_blank" rel="noopener">
+          <span class="more-name">Wildfire Risk Prediction</span>
+          <span class="more-text">Estimates wildfire risk from satellite data and shows it in an interactive dashboard.</span>
+        </a>
+        <a class="more-item" href="https://github.com/datawithyadu/Audio_Visual_Event_Localization" target="_blank" rel="noopener">
+          <span class="more-name">Audio-Visual Event Detection</span>
+          <span class="more-text">Finds what is happening in a video, second by second. Tracing a silent audio fault helped lift accuracy from 61% to 70%. Team project.</span>
+        </a>
+        <a class="more-item" href="https://github.com/datawithyadu/House_price_prediction.ipynb" target="_blank" rel="noopener">
+          <span class="more-name">House Price Prediction</span>
+          <span class="more-text">Predicts house prices from 79 property details. Tuning cut the error by about 13%.</span>
+        </a>
+        <a class="more-item" href="https://github.com/datawithyadu/personal-ai-voice-assistant" target="_blank" rel="noopener">
+          <span class="more-name">Voice Assistant</span>
+          <span class="more-text">A simple Windows assistant that listens, answers and tells the time.</span>
+        </a>
+        <a class="more-item" href="https://github.com/datawithyadu/Word2Vec-pretrained-model" target="_blank" rel="noopener">
+          <span class="more-name">Word2Vec Exploration</span>
+          <span class="more-text">A short study of how language models represent the meaning of words.</span>
+        </a>
       </div>
     </div>
   </section>
