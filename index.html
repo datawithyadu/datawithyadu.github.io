@@ -727,6 +727,58 @@
   .js .hero-top > div > :nth-child(5) { animation-delay: 0.38s; }
   .js .hero-photo { animation: appear 1.2s 0.2s ease-out backwards; }
 
+  .js .facts { animation: rise 0.9s 0.45s cubic-bezier(0.16, 0.8, 0.3, 1) backwards; }
+
+  /* Opening circle: spins, opens on scroll to show the name, the name moves to
+     its place in the page, then everything else comes in. Driven by the script below. */
+  .intro { display: none; }
+  .intro-on .intro { display: block; position: fixed; inset: 0; z-index: 60; overflow: hidden; }
+  .intro-bg { position: absolute; inset: 0; background: var(--ground); }
+  .intro-stage { position: absolute; inset: 0; clip-path: circle(0 at 50% 50%); }
+  .intro-name {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0;
+    white-space: nowrap;
+    font-family: var(--f-display);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    color: var(--text);
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+  .intro-name .quiet { color: var(--text-faint); font-weight: 500; }
+  .intro-ring { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; transform: translate(-50%, -50%); }
+  .intro-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 3px solid var(--line);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.95s linear infinite;
+  }
+  .intro-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(50% + 62px);
+    margin: 0;
+    text-align: center;
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  @keyframes spin { to { transform: rotate(1turn); } }
+  .intro-on .hero-top > div > *, .intro-on .hero-photo, .intro-on .facts { animation-play-state: paused !important; }
+  .js .hero-top > div > h1 { animation: none; }
+  .js:not(.had-intro):not(.intro-on) .hero-top > div > h1 { animation: rise 0.9s 0.08s cubic-bezier(0.16, 0.8, 0.3, 1) backwards; }
+  .intro-on .hero h1 { visibility: hidden; }
+
   /* Reading progress under the menu, and a slower-moving portrait */
   .nav::after {
     content: "";
@@ -786,10 +838,27 @@
   /* Opt into the scroll-reveal only if scripting is alive and the API exists. */
   if ('IntersectionObserver' in window) {
     document.documentElement.classList.add('js');
+    /* Opening circle: only on a fresh visit to the top of the page, and only
+       if the visitor allows motion. Arrivals from the case study skip it. */
+    if (!location.hash && window.requestAnimationFrame && CSS.supports('clip-path', 'circle(10px at 50% 50%)') &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        document.referrer.indexOf(location.origin + '/') !== 0 &&
+        ((performance.getEntriesByType('navigation')[0] || {}).type !== 'back_forward')) {
+      document.documentElement.classList.add('intro-on');
+      /* Failsafe: the page can never stay behind the circle. */
+      setTimeout(function () { document.documentElement.classList.remove('intro-on'); }, 12000);
+    }
   }
 </script>
 </head>
 <body>
+
+<div class="intro" aria-hidden="true">
+  <div class="intro-bg"></div>
+  <div class="intro-stage"><p class="intro-name">Yadukrishnan<br>Mancherithody<span class="quiet">.</span></p></div>
+  <div class="intro-ring"></div>
+  <p class="intro-hint">Scroll</p>
+</div>
 
 <a class="skip" href="#experience">Skip to content</a>
 
@@ -1182,6 +1251,101 @@
   </div>
 
 </main>
+
+<script>
+  /* Opening circle */
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains('intro-on')) return;
+    var box = document.querySelector('.intro'), bg = box.querySelector('.intro-bg'),
+        stage = box.querySelector('.intro-stage'), name = box.querySelector('.intro-name'),
+        ring = box.querySelector('.intro-ring'), hint = box.querySelector('.intro-hint'),
+        h1 = document.querySelector('.hero h1');
+    var target = 0, cur = 0, last = performance.now(), lastInput = last, started = false, over = false, touchY = null;
+    var WAIT = 3500;      /* opens by itself if nobody scrolls */
+    var DISTANCE = 700;   /* how much scrolling opens it fully */
+
+    var restore = history.scrollRestoration;
+    history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+
+    function clamp(v) { return Math.max(0, Math.min(1, v)); }
+    function part(p, a, b) { var t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); }
+
+    function push(d) {
+      started = true;
+      lastInput = performance.now();
+      target = clamp(target + d);
+    }
+    function onWheel(e) {
+      if (e.ctrlKey) return;
+      e.preventDefault();
+      if (!over) push(Math.max(0, e.deltaY * (e.deltaMode === 1 ? 33 : 1)) / DISTANCE);
+    }
+    function onStart(e) { touchY = e.touches[0].clientY; }
+    function onMove(e) {
+      if (e.touches.length > 1) return;
+      e.preventDefault();
+      var y = e.touches[0].clientY;
+      if (!over && touchY !== null) push(Math.max(0, touchY - y) * 2 / DISTANCE);
+      touchY = y;
+    }
+    function onKey(e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (/^(Arrow|Page|Home|End)| /.test(e.key)) e.preventDefault();
+      if (!over) push(1);
+    }
+    function onClick() { if (!over) push(1); }
+    function onScroll() { if (window.scrollY > 0) { window.scrollTo({ top: 0, behavior: 'instant' }); if (!over) push(0.15); } }
+
+    var on = [['wheel', onWheel], ['touchstart', onStart], ['touchmove', onMove], ['keydown', onKey], ['click', onClick], ['scroll', onScroll]];
+    on.forEach(function (x) { window.addEventListener(x[0], x[1], { passive: false }); });
+    function release() {
+      on.forEach(function (x) { window.removeEventListener(x[0], x[1], { passive: false }); });
+      history.scrollRestoration = restore;
+    }
+
+    function draw(p) {
+      var W = root.clientWidth, H = window.innerHeight, to = h1.getBoundingClientRect(), cs = getComputedStyle(h1);
+      name.style.fontSize = cs.fontSize;
+      var w = name.offsetWidth, h = name.offsetHeight;
+      var big = Math.min(1.35, W * 0.86 / w);
+      var go = part(p, 0.5, 1);
+      var k = big + (1 - big) * go;
+      var x = (W - w * big) / 2, y = (H - h * big) / 2;
+      name.style.transform = 'translate(' + (x + (to.left - x) * go) + 'px,' + (y + (to.top - y) * go) + 'px) scale(' + k + ')';
+      var full = Math.hypot(W, H) / 2 + 40;
+      var open = part(p, 0, 0.5), R = 32 + (full - 32) * open * open;
+      stage.style.clipPath = 'circle(' + (R - 3) + 'px at ' + W / 2 + 'px ' + H / 2 + 'px)';
+      stage.style.opacity = part(p, 0.02, 0.14);
+      ring.style.left = W / 2 + 'px';
+      ring.style.width = ring.style.height = 2 * R + 'px';
+      ring.style.opacity = 1 - part(p, 0.32, 0.5);
+      hint.style.opacity = 1 - part(p, 0, 0.08);
+      bg.style.opacity = 1 - part(p, 0.7, 1);
+    }
+
+    function frame(now) {
+      if (!root.classList.contains('intro-on')) { release(); return; }
+      var dt = Math.min(50, now - last); last = now;
+      if (!started && now - lastInput > WAIT) { started = true; lastInput = 0; }
+      if (started && now - lastInput > 350) target = clamp(target + dt / 1500);
+      cur += (target - cur) * (1 - Math.exp(-dt / 110));
+      if (target === 1 && cur > 0.997) {
+        over = true;
+        root.classList.add('had-intro');
+        root.classList.remove('intro-on');
+        /* Let the rest arrive before leftover scrolling moves the page. */
+        setTimeout(release, 600);
+        return;
+      }
+      draw(cur);
+      requestAnimationFrame(frame);
+    }
+    draw(0);
+    requestAnimationFrame(frame);
+  })();
+</script>
 
 <script>
   (function () {
