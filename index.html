@@ -963,7 +963,7 @@
           </div>
           <div>
             <ul class="project-notes">
-              <li><strong>ERP modules:</strong> owned quotation, booking, bill of lading and EGM/IGM (customs manifests) in inTEUtion, a shipping ERP with 200+ users, from requirements and functional specification through UAT to go-live.</li>
+              <li><strong>ERP modules:</strong> owned the quotation, booking and bill of lading modules of inTEUtion, a shipping ERP with 200+ users, from first requirements to go-live.</li>
               <li><strong>Coordination:</strong> worked with 10&ndash;15 developers and testers and the client's sales, documentation and IT teams.</li>
               <li><strong>Scope control:</strong> had customers sign off twice, first the requirement and then the proposed solution, which reduced changes during development and before UAT.</li>
             </ul>
@@ -1279,7 +1279,7 @@
 
     function clamp(v) { return Math.max(0, Math.min(1, v)); }
     /* One element per letter of the heading, in reading order. */
-    var letters = [], total = 0, size = 0;
+    var letters = [], words = [], total = 0, size = 0;
     (function collect(node) {
       node.childNodes.forEach(function (n) {
         if (n.nodeType === 1) { collect(n); return; }
@@ -1300,26 +1300,35 @@
     function measure() {
       size = parseFloat(getComputedStyle(h1).fontSize);
       var gap = size * 0.55, prevTop = null, at = 0;
+      words = [];
       letters.forEach(function (l) {
         l.el.style.fontSize = size + 'px';
         l.w = l.el.offsetWidth; l.h = l.el.offsetHeight;
         var b = l.range.getBoundingClientRect();
-        if (prevTop !== null && b.top - prevTop > size * 0.5) at += gap;
+        if (prevTop === null || b.top - prevTop > size * 0.5) {
+          if (prevTop !== null) at += gap;
+          words.push({ letters: [] });
+        }
         prevTop = b.top;
+        words[words.length - 1].letters.push(l);
         l.at = at + l.w / 2; at += l.w;
         l.x = b.left + l.w / 2; l.y = b.top + b.height / 2;
       });
       total = at + gap;
-      /* First word sits across the top of the ring. */
-      var n = Math.floor(letters.length / 2) - 1;
-      letters.offset = (letters[0].at + letters[n].at) / 2;
+      letters.forEach(function (l, i) { l.tail = 0.18 + 0.82 * (i + 1) / letters.length; });
+      /* The first word straightens from its middle; the second is led in by its
+         first letter, so it swings into place underneath without crossing. */
+      words.forEach(function (word, n) {
+        var a = word.letters[0], z = n ? a : word.letters[word.letters.length - 1];
+        word.at = (a.at + z.at) / 2; word.x = (a.x + z.x) / 2; word.y = a.y;
+      });
     }
     window.addEventListener('resize', measure);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
     var turn = 0, settle = null, count = 0, TAU = Math.PI * 2;
 
-    function part(p, a, b) { var t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); }
+    function part(p, a, b) { var t = clamp((p - a) / (b - a)); return t * t * t * (t * (6 * t - 15) + 10); }
 
     function push(d) {
       started = true;
@@ -1358,38 +1367,47 @@
     function draw(p, dt) {
       var W = root.clientWidth, H = window.innerHeight;
       if (count++ % 20 === 0) measure();
-      var grow = part(p, 0, 0.42), small = 46, large = Math.min(W * 0.36, H * 0.34, 330);
-      var R = small + (large - small) * grow;
-      var k = TAU * R / total * 0.88;
-      /* Turning slows down and comes to rest with the first word on top. */
+      /* The three movements overlap, so nothing ever comes to a stop:
+         the ring grows, its turning eases off, and the words straighten out. */
+      var small = 46, large = Math.min(W * 0.36, H * 0.34, 330);
+      var R = small + (large - small) * part(p, 0, 0.62);
+      var ringScale = TAU * R / total;
       turn += dt * 0.0021;
-      var rest = part(p, 0.06, 0.45);
-      if (rest > 0 && settle === null) settle = Math.ceil(turn / TAU + 0.35) * TAU;
-      var angle = settle === null ? turn : turn + (settle - turn) * rest;
-      letters.forEach(function (l, i) {
-        var a = (l.at - letters.offset) / total * TAU + angle;
-        var x = W / 2 + R * Math.sin(a), y = H / 2 - R * Math.cos(a);
-        var from = 0.6 + i / letters.length * 0.14;
-        var go = part(p, from, from + 0.26);
-        a = a - Math.round(a / TAU) * TAU;
-        x += (l.x - x) * go; y += (l.y - y) * go;
-        l.el.style.transform = 'translate(' + (x - l.w / 2) + 'px,' + (y - l.h / 2) + 'px) rotate(' + a * (1 - go) + 'rad) scale(' + (k + (1 - k) * go) + ')';
-        /* The fading tail makes the small ring read as "loading". */
-        var tail = 0.18 + 0.82 * (i + 1) / letters.length;
-        l.el.style.opacity = tail + (1 - tail) * part(p, 0.02, 0.25);
+      var rest = part(p, 0.04, 0.8);
+      if (rest > 0 && settle === null) settle = Math.ceil(turn / TAU + 0.3) * TAU;
+      var swing = settle === null ? turn : (turn - settle) * (1 - rest);
+      words.forEach(function (word, n) {
+        /* Each word is an arc whose curve opens until it is a straight line. */
+        var go = part(p, 0.34 + n * 0.03, 0.93 + n * 0.05);
+        var a = (word.at - words[0].at) / total * TAU + swing;
+        var ax = W / 2 + R * Math.sin(a), ay = H / 2 - R * Math.cos(a);
+        ax += (word.x - ax) * go; ay += (word.y - ay) * go + n * size * 1.2 * go * (1 - go) * 4 * (1 - go);
+        var lean = a * (1 - go), c = Math.cos(lean), d = Math.sin(lean);
+        var bend = (1 - go) / R;
+        var k = ringScale * 0.88 * (1 - go) + go;
+        word.letters.forEach(function (l) {
+          var along = (l.at - word.at) * ringScale * (1 - go) + (l.x - word.x) * go;
+          var f = along * bend;
+          var x = bend > 1e-6 ? Math.sin(f) / bend : along;
+          var y = bend > 1e-6 ? (1 - Math.cos(f)) / bend : 0;
+          l.el.style.transform = 'translate(' + (ax + x * c - y * d - l.w / 2) + 'px,' + (ay + x * d + y * c - l.h / 2) + 'px) rotate(' + (lean + f) + 'rad) scale(' + k + ')';
+          /* The fading tail makes the small ring read as "loading". */
+          l.el.style.opacity = l.tail + (1 - l.tail) * part(p, 0.02, 0.3);
+        });
       });
       hint.style.opacity = 1 - part(p, 0, 0.08);
-      bg.style.opacity = 1 - part(p, 0.82, 1);
+      bg.style.opacity = 1 - part(p, 0.68, 0.97);
     }
 
     function frame(now) {
       if (!root.classList.contains('intro-on')) { release(); return; }
       var dt = Math.min(50, now - last); last = now;
       if (!started && now - lastInput > WAIT) { started = true; lastInput = 0; }
-      if (started && now - lastInput > 350) target = clamp(target + dt / 2200);
+      /* Once it starts it keeps moving; scrolling only hurries it along. */
+      if (started) target = clamp(target + dt / 2600);
       /* Capped, so a fast flick still leaves time to read the ring. */
-      cur += Math.min((target - cur) * (1 - Math.exp(-dt / 110)), dt / 2000);
-      if (target === 1 && cur > 0.997) {
+      cur += Math.min((target - cur) * (1 - Math.exp(-dt / 110)), dt / 1900);
+      if (target === 1 && cur > 0.985) {
         over = true;
         root.classList.add('had-intro');
         root.classList.remove('intro-on');
