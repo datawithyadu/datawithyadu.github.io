@@ -167,24 +167,25 @@
     pointer-events: none;
   }
   .hero .shell { position: relative; }
-  /* Low-poly scenes behind the portrait: ship, harbour, growth, AI network.
-     A script breaks each one into its triangles and rebuilds them as the next.
-     Without it, or with reduced motion, the ship simply stays. */
+  /* Low-poly scenes beside the portrait, telling one story: buried in manual
+     work, finding the step where AI fits, a person checking the assistant, the
+     team using it. A script breaks each scene into its triangles and rebuilds
+     them as the next. Without it, or with reduced motion, one scene stays. */
   .hero-art {
     position: absolute;
     top: 0;
     right: 0;
     left: 36%;
     height: min(100%, 740px);
-    opacity: 0.36;
+    opacity: 0.58;
     pointer-events: none;
-    -webkit-mask-image: linear-gradient(to right, transparent 8%, rgba(0, 0, 0, 0.3) 32%, #000 52%), linear-gradient(to bottom, transparent, #000 14%, #000 74%, transparent);
-    mask-image: linear-gradient(to right, transparent 8%, rgba(0, 0, 0, 0.3) 32%, #000 52%), linear-gradient(to bottom, transparent, #000 14%, #000 74%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent 8%, rgba(0, 0, 0, 0.3) 32%, #000 52%), linear-gradient(to bottom, transparent, #000 6%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent 8%, rgba(0, 0, 0, 0.3) 32%, #000 52%), linear-gradient(to bottom, transparent, #000 6%, #000 92%, transparent);
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
   }
   .hero-art img, .hero-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .hero-art img { object-fit: cover; }
+  .hero-art img { left: auto; width: min(38%, 460px); object-fit: contain; }
   .hero-art canvas { display: none; }
   .hero-art.live canvas { display: block; }
   .hero-art.live img { display: none; }
@@ -194,6 +195,12 @@
     gap: clamp(1rem, 2.5vw, 2rem);
     align-items: center;
   }
+  /* Laptops: a slightly smaller portrait leaves room for the scenes beside it */
+  @media (min-width: 821px) and (max-width: 1700px) {
+    .hero-top { grid-template-columns: minmax(0, 590px) 262px; gap: 1rem; }
+    .hero-top .portrait::before { inset: -18% -20% -16%; background: radial-gradient(closest-side, var(--ground) 62%, rgba(248, 250, 252, 0.85) 74%, rgba(248, 250, 252, 0.4) 88%, rgba(248, 250, 252, 0) 100%); }
+  }
+  @media (min-width: 821px) and (max-width: 1120px) { .hero-art { display: none; } }
   /* A clearing in the artwork, so the portrait sits on the plain page colour */
   .portrait { position: relative; }
   .portrait::before {
@@ -845,9 +852,9 @@
     .hero-art {
       left: 12%;
       height: 430px;
-      opacity: 0.34;
-      -webkit-mask-image: linear-gradient(to right, transparent, #000 38%), linear-gradient(to bottom, transparent, #000 14%, #000 56%, transparent 82%);
-      mask-image: linear-gradient(to right, transparent, #000 38%), linear-gradient(to bottom, transparent, #000 14%, #000 56%, transparent 82%);
+      opacity: 0.58;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 38%), linear-gradient(to bottom, transparent, #000 6%, #000 80%, transparent 92%);
+      mask-image: linear-gradient(to right, transparent, #000 38%), linear-gradient(to bottom, transparent, #000 6%, #000 80%, transparent 92%);
     }
     .portrait {
       order: -1;
@@ -912,7 +919,7 @@
 
   <section class="hero">
     <div class="hero-art" aria-hidden="true">
-      <img src="art/ship.svg" alt="">
+      <img src="art/human-and-ai.svg" alt="">
       <canvas></canvas>
     </div>
     <div class="shell">
@@ -1371,7 +1378,15 @@
     function fit() {
       W = art.clientWidth; H = art.clientHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
       canvas.width = W * dpr; canvas.height = H * dpr;
-      scale = Math.max(W / 1200, H / 800); ox = (W - 1200 * scale) / 2; oy = (H - 800 * scale) / 2;
+      /* The scenes stand to the right of the portrait, on the same ground line. */
+      var photo = document.querySelector('.portrait'), shell = photo.offsetParent;
+      var edge = shell.offsetLeft + photo.offsetLeft + photo.offsetWidth - art.offsetLeft;
+      var ground = shell.offsetTop + photo.offsetTop + photo.offsetHeight - art.offsetTop;
+      if (W < 500) ground -= 26;
+      var left = edge - photo.offsetWidth * (W < 500 ? 0.1 : 0.03);
+      scale = Math.max(W < 500 ? 0.3 : 0.44, Math.min(0.98, (W - left - 6) / 530, (ground - 14) / 640));
+      ox = Math.min(W - 6 - 1172 * scale, left + (W - left) / 2 - 906 * scale);
+      oy = ground - 700 * scale;
     }
     function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
@@ -1388,8 +1403,8 @@
         var ax = A.m[i * 2], ay = A.m[i * 2 + 1], bx = B.m[i * 2], by = B.m[i * 2 + 1];
         var x = ax + (bx - ax) * e, y = ay + (by - ay) * e;
         /* Thrown outwards from the middle, each turning on its own. */
-        x += ((ax - 640) * 0.45 + seed[s + 1] * 230) * apart;
-        y += ((ay - 420) * 0.55 + seed[s + 2] * 210 - 40) * apart;
+        x += ((ax - 906) * 0.6 + seed[s + 1] * 230) * apart;
+        y += ((ay - 380) * 0.55 + seed[s + 2] * 210 - 40) * apart;
         var turn = seed[s + 3] * 5 * e, shrink = 1 - 0.35 * apart;
         if (from === to) turn = seed[s + 3] * 5 * (1 - e);
         var c = Math.cos(turn) * shrink, d = Math.sin(turn) * shrink;
