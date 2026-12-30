@@ -168,7 +168,8 @@
   }
   .hero .shell { position: relative; }
   /* Low-poly scenes behind the portrait: ship, harbour, growth, AI network.
-     Each is shown for seven seconds, then fades into the next. */
+     A script breaks each one into its triangles and rebuilds them as the next.
+     Without it, or with reduced motion, the ship simply stays. */
   .hero-art {
     position: absolute;
     top: 0;
@@ -182,30 +183,29 @@
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
   }
-  .hero-art img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    animation: scene 28s linear infinite backwards;
-    animation-delay: calc(var(--n) * 7s - 1.4s);
-  }
-  .hero-art img:first-child { opacity: 1; }
-  @keyframes scene {
-    0% { opacity: 0; transform: scale(1); }
-    5%, 25% { opacity: 1; }
-    30% { opacity: 0; transform: scale(1.05); }
-    100% { opacity: 0; transform: scale(1.05); }
-  }
+  .hero-art img, .hero-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-art img { object-fit: cover; }
+  .hero-art canvas { display: none; }
+  .hero-art.live canvas { display: block; }
+  .hero-art.live img { display: none; }
   .hero-top {
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(240px, 31vw, 370px);
     gap: clamp(1rem, 2.5vw, 2rem);
     align-items: center;
   }
+  /* A clearing in the artwork, so the portrait sits on the plain page colour */
+  .portrait { position: relative; }
+  .portrait::before {
+    content: "";
+    position: absolute;
+    inset: -26% -42% -24%;
+    background: radial-gradient(closest-side, var(--ground) 48%, rgba(248, 250, 252, 0.94) 57%, rgba(248, 250, 252, 0.76) 67%, rgba(248, 250, 252, 0.48) 78%, rgba(248, 250, 252, 0.2) 89%, rgba(248, 250, 252, 0) 100%);
+    pointer-events: none;
+  }
+  .hero-top > div:first-child { position: relative; z-index: 1; }
   .hero-photo {
+    position: relative;
     width: 100%;
     height: auto;
     display: block;
@@ -762,12 +762,12 @@
   /* First screen: comes in once, on load */
   @keyframes rise { from { opacity: 0; transform: translateY(32px); } }
   @keyframes appear { from { opacity: 0; } }
-  .js .hero-top > div > * { animation: rise 0.9s cubic-bezier(0.16, 0.8, 0.3, 1) backwards; }
-  .js .hero-top > div > :nth-child(2) { animation-delay: 0.08s; }
-  .js .hero-top > div > :nth-child(3) { animation-delay: 0.18s; }
-  .js .hero-top > div > :nth-child(4) { animation-delay: 0.28s; }
-  .js .hero-top > div > :nth-child(5) { animation-delay: 0.38s; }
-  .js .hero-photo { animation: appear 1.2s 0.2s ease-out backwards; }
+  .js .hero-top > div:first-child > * { animation: rise 0.9s cubic-bezier(0.16, 0.8, 0.3, 1) backwards; }
+  .js .hero-top > div:first-child > :nth-child(2) { animation-delay: 0.08s; }
+  .js .hero-top > div:first-child > :nth-child(3) { animation-delay: 0.18s; }
+  .js .hero-top > div:first-child > :nth-child(4) { animation-delay: 0.28s; }
+  .js .hero-top > div:first-child > :nth-child(5) { animation-delay: 0.38s; }
+  .js .portrait { animation: appear 1.2s 0.2s ease-out backwards; }
   .js .hero-art { animation: appear 1.8s 0.5s ease-out backwards; }
 
   .js .facts { animation: rise 0.9s 0.45s cubic-bezier(0.16, 0.8, 0.3, 1) backwards; }
@@ -803,9 +803,9 @@
     text-transform: uppercase;
     color: var(--text-faint);
   }
-  .intro-on .hero-top > div > *, .intro-on .hero-photo, .intro-on .hero-art, .intro-on .hero-art img, .intro-on .facts { animation-play-state: paused !important; }
-  .js .hero-top > div > h1 { animation: none; }
-  .js:not(.had-intro):not(.intro-on) .hero-top > div > h1 { animation: rise 0.9s 0.08s cubic-bezier(0.16, 0.8, 0.3, 1) backwards; }
+  .intro-on .hero-top > div:first-child > *, .intro-on .portrait, .intro-on .hero-art, .intro-on .facts { animation-play-state: paused !important; }
+  .js .hero-top > div:first-child > h1 { animation: none; }
+  .js:not(.had-intro):not(.intro-on) .hero-top > div:first-child > h1 { animation: rise 0.9s 0.08s cubic-bezier(0.16, 0.8, 0.3, 1) backwards; }
   .intro-on .hero h1 { visibility: hidden; }
 
   /* Reading progress under the menu, and a slower-moving portrait */
@@ -827,7 +827,7 @@
       .nav::after { animation: progress linear both; animation-timeline: scroll(root); }
       @media (min-width: 821px) {
         @keyframes drift { to { translate: 0 70px; } }
-        .js .hero-photo {
+        .js .portrait {
           animation: appear 1.2s 0.2s ease-out backwards, drift linear both;
           animation-timeline: auto, scroll(root);
           animation-range: normal, 0 700px;
@@ -849,7 +849,7 @@
       -webkit-mask-image: linear-gradient(to right, transparent, #000 38%), linear-gradient(to bottom, transparent, #000 14%, #000 56%, transparent 82%);
       mask-image: linear-gradient(to right, transparent, #000 38%), linear-gradient(to bottom, transparent, #000 14%, #000 56%, transparent 82%);
     }
-    .hero-photo {
+    .portrait {
       order: -1;
       width: 190px;
       margin: -2rem 0 -1.25rem;
@@ -912,10 +912,8 @@
 
   <section class="hero">
     <div class="hero-art" aria-hidden="true">
-      <img src="art/ship.svg" alt="" style="--n:0">
-      <img src="art/harbour.svg" alt="" style="--n:1">
-      <img src="art/growth.svg" alt="" style="--n:2">
-      <img src="art/network.svg" alt="" style="--n:3">
+      <img src="art/ship.svg" alt="">
+      <canvas></canvas>
     </div>
     <div class="shell">
       <div class="hero-top">
@@ -934,7 +932,7 @@
         <a class="btn btn-ghost" href="#experience">See my experience</a>
       </div>
       </div>
-      <img class="hero-photo" src="profile.webp" width="800" height="1035" alt="Portrait of Yadukrishnan Mancherithody">
+      <div class="portrait"><img class="hero-photo" src="profile.webp" width="800" height="1035" alt="Portrait of Yadukrishnan Mancherithody"></div>
       </div>
 
       <dl class="facts">
@@ -1357,6 +1355,105 @@
   </div>
 
 </main>
+
+<script>
+  /* Low-poly scenes: every scene is made of the same number of triangles, so
+     one can come apart and its pieces can settle into the next. */
+  (function () {
+    var root = document.documentElement, art = document.querySelector('.hero-art');
+    var canvas = art.querySelector('canvas'), ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx || !window.fetch || !window.Promise || !('IntersectionObserver' in window) ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var HOLD = 5200, CHANGE = 3000;
+    var scenes, count, seed, from = 0, to = 0, clock = 0, last = 0, moving = true, visible = true, running = false;
+    var W = 0, H = 0, scale = 1, ox = 0, oy = 0, dpr = 1;
+
+    function fit() {
+      W = art.clientWidth; H = art.clientHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      scale = Math.max(W / 1200, H / 800); ox = (W - 1200 * scale) / 2; oy = (H - 800 * scale) / 2;
+    }
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+    function draw(t) {
+      var A = scenes[from], B = scenes[to];
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * ox, dpr * oy);
+      ctx.lineWidth = 0.9; ctx.lineJoin = 'round';
+      for (var i = 0; i < count; i++) {
+        var j = i * 6, s = i * 4, a = A.p, b = B.p;
+        /* Pieces leave one after another and arrive the same way. */
+        var u = Math.max(0, Math.min(1, (t - seed[s] * 0.3) / 0.7)), e = ease(u), apart = Math.sin(Math.PI * u);
+        var ax = A.m[i * 2], ay = A.m[i * 2 + 1], bx = B.m[i * 2], by = B.m[i * 2 + 1];
+        var x = ax + (bx - ax) * e, y = ay + (by - ay) * e;
+        /* Thrown outwards from the middle, each turning on its own. */
+        x += ((ax - 640) * 0.45 + seed[s + 1] * 230) * apart;
+        y += ((ay - 420) * 0.55 + seed[s + 2] * 210 - 40) * apart;
+        var turn = seed[s + 3] * 5 * e, shrink = 1 - 0.35 * apart;
+        if (from === to) turn = seed[s + 3] * 5 * (1 - e);
+        var c = Math.cos(turn) * shrink, d = Math.sin(turn) * shrink;
+        if (u === 0 || u === 1) { c = 1; d = 0; }
+        ctx.beginPath();
+        for (var k = 0; k < 6; k += 2) {
+          var px = (a[j + k] - ax) * (1 - e) + (b[j + k] - bx) * e;
+          var py = (a[j + k + 1] - ay) * (1 - e) + (b[j + k + 1] - by) * e;
+          ctx[k ? 'lineTo' : 'moveTo'](x + px * c - py * d, y + px * d + py * c);
+        }
+        ctx.closePath();
+        var p = A.c[i], q = B.c[i];
+        ctx.fillStyle = ctx.strokeStyle = 'rgb(' +
+          Math.round((p >> 16) + ((q >> 16) - (p >> 16)) * e) + ',' +
+          Math.round((p >> 8 & 255) + ((q >> 8 & 255) - (p >> 8 & 255)) * e) + ',' +
+          Math.round((p & 255) + ((q & 255) - (p & 255)) * e) + ')';
+        ctx.fill(); ctx.stroke();
+      }
+    }
+
+    function tick(now) {
+      if (!visible || document.hidden) { running = false; return; }
+      clock += Math.min(50, now - last); last = now;
+      if (moving) {
+        draw(Math.min(1, clock / CHANGE));
+        if (clock >= CHANGE) { moving = false; from = to; clock = 0; }
+      } else if (clock >= HOLD) {
+        moving = true; clock = 0; to = (from + 1) % scenes.length;
+      }
+      requestAnimationFrame(tick);
+    }
+    function wake() {
+      if (running || !visible || document.hidden || !scenes) return;
+      running = true; last = performance.now(); requestAnimationFrame(tick);
+    }
+
+    function begin() {
+      fit();
+      art.classList.add('live');
+      /* First scene: the pieces are already in the air and come together. */
+      clock = CHANGE * 0.5; draw(0.5);
+      window.addEventListener('resize', function () { fit(); draw(moving ? Math.min(1, clock / CHANGE) : 1); });
+      document.addEventListener('visibilitychange', wake);
+      new IntersectionObserver(function (en) { visible = en[en.length - 1].isIntersecting; wake(); }).observe(art);
+      wake();
+    }
+
+    fetch('art/scenes.json').then(function (r) { return r.json(); }).then(function (data) {
+      scenes = data.scenes; count = scenes[0].c.length;
+      scenes.forEach(function (s) {
+        s.m = [];
+        for (var i = 0; i < count * 6; i += 6) s.m.push((s.p[i] + s.p[i + 2] + s.p[i + 4]) / 3, (s.p[i + 1] + s.p[i + 3] + s.p[i + 5]) / 3);
+      });
+      var n = 7; function rnd() { n = (n * 16807) % 2147483647; return n / 2147483647; }
+      seed = [];
+      for (var i = 0; i < count; i++) seed.push(rnd(), rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1);
+      if (!root.classList.contains('intro-on')) { begin(); return; }
+      var watch = new MutationObserver(function () {
+        if (!root.classList.contains('intro-on')) { watch.disconnect(); begin(); }
+      });
+      watch.observe(root, { attributes: true, attributeFilter: ['class'] });
+    }).catch(function () {});
+  })();
+</script>
 
 <script>
   /* Opening circle */
