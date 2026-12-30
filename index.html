@@ -729,42 +729,29 @@
 
   .js .facts { animation: rise 0.9s 0.45s cubic-bezier(0.16, 0.8, 0.3, 1) backwards; }
 
-  /* Opening circle: spins, opens on scroll to show the name, the name moves to
-     its place in the page, then everything else comes in. Driven by the script below. */
+  /* Opening circle: the name itself, set in a ring and turning. Scrolling makes
+     the ring grow, then its letters unroll into the name on the page. */
   .intro { display: none; }
   .intro-on .intro { display: block; position: fixed; inset: 0; z-index: 60; overflow: hidden; }
   .intro-bg { position: absolute; inset: 0; background: var(--ground); }
-  .intro-stage { position: absolute; inset: 0; clip-path: circle(0 at 50% 50%); }
-  .intro-name {
+  .intro-letter {
     position: absolute;
     left: 0;
     top: 0;
-    margin: 0;
-    white-space: nowrap;
     font-family: var(--f-display);
     font-weight: 700;
-    line-height: 0.98;
+    line-height: 1;
     letter-spacing: -0.035em;
+    white-space: pre;
     color: var(--text);
-    transform-origin: 0 0;
     will-change: transform;
   }
-  .intro-name .quiet { color: var(--text-faint); font-weight: 500; }
-  .intro-ring { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; transform: translate(-50%, -50%); }
-  .intro-ring::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 3px solid var(--line);
-    border-top-color: var(--accent);
-    border-radius: 50%;
-    animation: spin 0.95s linear infinite;
-  }
+  .intro-letter.quiet { color: var(--text-faint); }
   .intro-hint {
     position: absolute;
     left: 0;
     right: 0;
-    top: calc(50% + 62px);
+    top: calc(50% + 86px);
     margin: 0;
     text-align: center;
     font-family: var(--f-mono);
@@ -773,7 +760,6 @@
     text-transform: uppercase;
     color: var(--text-faint);
   }
-  @keyframes spin { to { transform: rotate(1turn); } }
   .intro-on .hero-top > div > *, .intro-on .hero-photo, .intro-on .facts { animation-play-state: paused !important; }
   .js .hero-top > div > h1 { animation: none; }
   .js:not(.had-intro):not(.intro-on) .hero-top > div > h1 { animation: rise 0.9s 0.08s cubic-bezier(0.16, 0.8, 0.3, 1) backwards; }
@@ -855,8 +841,6 @@
 
 <div class="intro" aria-hidden="true">
   <div class="intro-bg"></div>
-  <div class="intro-stage"><p class="intro-name">Yadukrishnan<br>Mancherithody<span class="quiet">.</span></p></div>
-  <div class="intro-ring"></div>
   <p class="intro-hint">Scroll</p>
 </div>
 
@@ -1258,18 +1242,57 @@
     var root = document.documentElement;
     if (!root.classList.contains('intro-on')) return;
     var box = document.querySelector('.intro'), bg = box.querySelector('.intro-bg'),
-        stage = box.querySelector('.intro-stage'), name = box.querySelector('.intro-name'),
-        ring = box.querySelector('.intro-ring'), hint = box.querySelector('.intro-hint'),
-        h1 = document.querySelector('.hero h1');
+        hint = box.querySelector('.intro-hint'), h1 = document.querySelector('.hero h1');
     var target = 0, cur = 0, last = performance.now(), lastInput = last, started = false, over = false, touchY = null;
     var WAIT = 3500;      /* opens by itself if nobody scrolls */
-    var DISTANCE = 700;   /* how much scrolling opens it fully */
+    var DISTANCE = 900;   /* how much scrolling opens it fully */
 
     var restore = history.scrollRestoration;
     history.scrollRestoration = 'manual';
     window.scrollTo(0, 0);
 
     function clamp(v) { return Math.max(0, Math.min(1, v)); }
+    /* One element per letter of the heading, in reading order. */
+    var letters = [], total = 0, size = 0;
+    (function collect(node) {
+      node.childNodes.forEach(function (n) {
+        if (n.nodeType === 1) { collect(n); return; }
+        if (n.nodeType !== 3) return;
+        for (var i = 0; i < n.data.length; i++) {
+          if (!n.data[i].trim()) continue;
+          var range = document.createRange(), el = document.createElement('span');
+          range.setStart(n, i); range.setEnd(n, i + 1);
+          el.className = 'intro-letter' + (n.parentNode !== h1 ? ' quiet' : '');
+          el.textContent = n.data[i];
+          box.insertBefore(el, hint);
+          letters.push({ el: el, range: range });
+        }
+      });
+    })(h1);
+
+    /* Where each letter ends up on the page, and its share of the ring. */
+    function measure() {
+      size = parseFloat(getComputedStyle(h1).fontSize);
+      var gap = size * 0.55, prevTop = null, at = 0;
+      letters.forEach(function (l) {
+        l.el.style.fontSize = size + 'px';
+        l.w = l.el.offsetWidth; l.h = l.el.offsetHeight;
+        var b = l.range.getBoundingClientRect();
+        if (prevTop !== null && b.top - prevTop > size * 0.5) at += gap;
+        prevTop = b.top;
+        l.at = at + l.w / 2; at += l.w;
+        l.x = b.left + l.w / 2; l.y = b.top + b.height / 2;
+      });
+      total = at + gap;
+      /* First word sits across the top of the ring. */
+      var n = Math.floor(letters.length / 2) - 1;
+      letters.offset = (letters[0].at + letters[n].at) / 2;
+    }
+    window.addEventListener('resize', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+    var turn = 0, settle = null, count = 0, TAU = Math.PI * 2;
+
     function part(p, a, b) { var t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); }
 
     function push(d) {
@@ -1302,35 +1325,44 @@
     on.forEach(function (x) { window.addEventListener(x[0], x[1], { passive: false }); });
     function release() {
       on.forEach(function (x) { window.removeEventListener(x[0], x[1], { passive: false }); });
+      window.removeEventListener('resize', measure);
       history.scrollRestoration = restore;
     }
 
-    function draw(p) {
-      var W = root.clientWidth, H = window.innerHeight, to = h1.getBoundingClientRect(), cs = getComputedStyle(h1);
-      name.style.fontSize = cs.fontSize;
-      var w = name.offsetWidth, h = name.offsetHeight;
-      var big = Math.min(1.35, W * 0.86 / w);
-      var go = part(p, 0.5, 1);
-      var k = big + (1 - big) * go;
-      var x = (W - w * big) / 2, y = (H - h * big) / 2;
-      name.style.transform = 'translate(' + (x + (to.left - x) * go) + 'px,' + (y + (to.top - y) * go) + 'px) scale(' + k + ')';
-      var full = Math.hypot(W, H) / 2 + 40;
-      var open = part(p, 0, 0.5), R = 32 + (full - 32) * open * open;
-      stage.style.clipPath = 'circle(' + (R - 3) + 'px at ' + W / 2 + 'px ' + H / 2 + 'px)';
-      stage.style.opacity = part(p, 0.02, 0.14);
-      ring.style.left = W / 2 + 'px';
-      ring.style.width = ring.style.height = 2 * R + 'px';
-      ring.style.opacity = 1 - part(p, 0.32, 0.5);
+    function draw(p, dt) {
+      var W = root.clientWidth, H = window.innerHeight;
+      if (count++ % 20 === 0) measure();
+      var grow = part(p, 0, 0.42), small = 46, large = Math.min(W * 0.36, H * 0.34, 330);
+      var R = small + (large - small) * grow;
+      var k = TAU * R / total * 0.88;
+      /* Turning slows down and comes to rest with the first word on top. */
+      turn += dt * 0.0021;
+      var rest = part(p, 0.06, 0.45);
+      if (rest > 0 && settle === null) settle = Math.ceil(turn / TAU + 0.35) * TAU;
+      var angle = settle === null ? turn : turn + (settle - turn) * rest;
+      letters.forEach(function (l, i) {
+        var a = (l.at - letters.offset) / total * TAU + angle;
+        var x = W / 2 + R * Math.sin(a), y = H / 2 - R * Math.cos(a);
+        var from = 0.6 + i / letters.length * 0.14;
+        var go = part(p, from, from + 0.26);
+        a = a - Math.round(a / TAU) * TAU;
+        x += (l.x - x) * go; y += (l.y - y) * go;
+        l.el.style.transform = 'translate(' + (x - l.w / 2) + 'px,' + (y - l.h / 2) + 'px) rotate(' + a * (1 - go) + 'rad) scale(' + (k + (1 - k) * go) + ')';
+        /* The fading tail makes the small ring read as "loading". */
+        var tail = 0.18 + 0.82 * (i + 1) / letters.length;
+        l.el.style.opacity = tail + (1 - tail) * part(p, 0.02, 0.25);
+      });
       hint.style.opacity = 1 - part(p, 0, 0.08);
-      bg.style.opacity = 1 - part(p, 0.7, 1);
+      bg.style.opacity = 1 - part(p, 0.82, 1);
     }
 
     function frame(now) {
       if (!root.classList.contains('intro-on')) { release(); return; }
       var dt = Math.min(50, now - last); last = now;
       if (!started && now - lastInput > WAIT) { started = true; lastInput = 0; }
-      if (started && now - lastInput > 350) target = clamp(target + dt / 1500);
-      cur += (target - cur) * (1 - Math.exp(-dt / 110));
+      if (started && now - lastInput > 350) target = clamp(target + dt / 2200);
+      /* Capped, so a fast flick still leaves time to read the ring. */
+      cur += Math.min((target - cur) * (1 - Math.exp(-dt / 110)), dt / 2000);
       if (target === 1 && cur > 0.997) {
         over = true;
         root.classList.add('had-intro');
@@ -1339,10 +1371,10 @@
         setTimeout(release, 600);
         return;
       }
-      draw(cur);
+      draw(cur, dt);
       requestAnimationFrame(frame);
     }
-    draw(0);
+    draw(0, 0);
     requestAnimationFrame(frame);
   })();
 </script>
